@@ -1,7 +1,3 @@
-### Hi, I'm Aknur 👋
-
-📊 **Market Analytics | Data Science | Predictive Modeling | Business Analytics**
-
 I'm a Statistics graduate student at UIUC, graduating in **May 2027**, with experience in insurance analytics, credit-risk forecasting, statistical modeling, and machine learning.
 
 I've worked on projects ranging from improving risk-scoring models at **COUNTRY Financial** to forecasting portfolio default rates using macroeconomic data. I enjoy working with complex datasets, building reliable models, and turning statistical results into practical business recommendations.
@@ -17,7 +13,6 @@ Proposed **AI Assist**, a proactive advisory tool that combines predictive model
 
 Proposed a gamified employee learning platform with automated mentor–mentee matching. Worked with a team to develop the concept, prototype, and final presentation.
 
-🎓 **B.S. Mathematics, Magna Cum Laude** Nazarbayev University, ranked **2nd out of 93 students**.
 
 ### 💻 Featured Project
 
@@ -27,22 +22,6 @@ Analyzed how customer reviews, ratings, local competition, and business characte
 
 - Built and compared classification models using Python and scikit-learn.
 - Achieved a **0.74 test AUC** with gradient boosting, compared with 0.68 for baseline models.
-
-### 🛠️ Technical Skills
-
-- **Programming:** Python, R, SQL, MATLAB
-- **Data & Machine Learning:** pandas, NumPy, scikit-learn, regression, classification, forecasting, model evaluation
-- **Data Platforms:** PySpark, Apache Spark, Hive, Snowflake
-- **Visualization & Reporting:** Tableau, Power BI, Excel
-- **Statistical Methods:** Hypothesis testing, experimental design, predictive modeling, statistical inference, time series analysis
-
-### 🌱 Beyond Analytics
-
-I'm interested in making education more accessible and supporting women in STEM. Outside of work, I enjoy walking and learning languages.
-
-🌍 Languages: **English, German, Russian, Turkish, Kazakh**
-
-🎉 Fun facts: I grew up with a cat 🐈 and studied at an arts school for 5 years 🎨
 
 ### 📬 Let's Connect
 
