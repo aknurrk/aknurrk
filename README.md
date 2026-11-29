@@ -1,34 +1,26 @@
-I'm a Statistics graduate student at UIUC, graduating in **May 2027**, with experience in insurance analytics, credit-risk forecasting, statistical modeling, and machine learning.
+# Hi, I'm Aknur Kalilayeva
 
-I've worked on projects ranging from improving risk-scoring models at **COUNTRY Financial** to forecasting portfolio default rates using macroeconomic data. I enjoy working with complex datasets, building reliable models, and turning statistical results into practical business recommendations.
+I'm a master's student in statistics at the University of Illinois Urbana-Champaign (UIUC), graduating in May 2027.
 
+At COUNTRY Financial, I've helped improve models that score insurance risk. One of my favorite parts of the job is walking colleagues through a score, explaining why it changed, and discussing what deserves a closer look. I've also used economic data to forecast default rates for a credit portfolio.
 
-### 🏆 Achievements
+## Competition wins at COUNTRY Financial
 
-🥇 **1st Place COUNTRY Financial Tech Hackathon** (23 teams, 133 participants)
+- **Tech Hackathon | 1st place out of 23 teams, 133 participants.** My team proposed AI Assist, a tool that uses policy data to help insurance agents decide which customers to contact about renewals or additional coverage.
+- **Intern Case Study Competition | 1st place out of 15 teams.** My team built and presented a prototype for a learning platform where employees could practice new skills through challenges and get matched with a mentor.
 
-Proposed **AI Assist**, a proactive advisory tool that combines predictive models, policy data, and business information to recommend customer retention and sales actions.
+## Featured project
 
-🥇 **1st Place COUNTRY Financial Intern Case Study Competition** (15 teams)
+### Yelp Business Survival Prediction
 
-Proposed a gamified employee learning platform with automated mentor–mentee matching. Worked with a team to develop the concept, prototype, and final presentation.
+I wanted to see whether customer reviews, ratings, and nearby competition could help predict which restaurants would stay open. I compared several models in Python using scikit-learn. Gradient boosting performed best, with a test AUC of **0.74**, compared with **0.68** for the baseline.
 
+[View the project on GitHub](https://github.com/aknurrk/Business-Survival-Prediction)
 
-### 💻 Featured Project
+## Get in touch
 
-**[Yelp Business Survival Prediction](https://github.com/aknurrk/Business-Survival-Prediction)**
+I'm looking for 2027 graduate and entry-level roles in data analytics, data science, product analytics, or risk analytics.
 
-Analyzed how customer reviews, ratings, local competition, and business characteristics relate to restaurant survival.
-
-- Built and compared classification models using Python and scikit-learn.
-- Achieved a **0.74 test AUC** with gradient boosting, compared with 0.68 for baseline models.
-
-### 📬 Let's Connect
-
-I'm open to **2027 graduate and entry-level opportunities** in Data Analytics, Data Science, Product Analytics, Risk Analytics, and related quantitative roles.
-
-- 💼 [LinkedIn](https://www.linkedin.com/in/aknurk/)
-- 📧 [Email](mailto:aknurkalilaeva@gmail.com)
-  
+[LinkedIn](https://www.linkedin.com/in/aknurk/) · [aknurkalilaeva@gmail.com](mailto:aknurkalilaeva@gmail.com)
 
 
