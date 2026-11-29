@@ -1,4 +1,4 @@
-# Hi, I'm Aknur Kalilayeva
+# Hi, I'm Aknur
 
 I'm a master's student in statistics at the University of Illinois Urbana-Champaign (UIUC), graduating in May 2027.
 
@@ -6,8 +6,8 @@ At COUNTRY Financial, I've helped improve models that score insurance risk. One 
 
 ## Competition wins at COUNTRY Financial
 
-- **Tech Hackathon | 1st place out of 23 teams, 133 participants.** My team proposed AI Assist, a tool that uses policy data to help insurance agents decide which customers to contact about renewals or additional coverage.
-- **Intern Case Study Competition | 1st place out of 15 teams.** My team built and presented a prototype for a learning platform where employees could practice new skills through challenges and get matched with a mentor.
+- **Tech Hackathon: 1st place out of 23 teams, 133 participants.** My team proposed AI Assist, a tool that uses policy data to help insurance agents decide which customers to contact about renewals or additional coverage.
+- **Intern Case Study Competition: 1st place out of 15 teams.** My team built and presented a prototype for a learning platform where employees could practice new skills through challenges and get matched with a mentor.
 
 ## Featured project
 
