@@ -2,7 +2,9 @@
 
 **Market Analytics Intern at COUNTRY Financial · M.S. Statistics at UIUC · May 2027**
 
-I build statistical models and reporting tools for insurance teams. My earlier research focused on credit risk forecasting. I studied mathematics at Nazarbayev University and am now looking for full-time roles in quantitative analytics, risk modeling and data science.
+At COUNTRY Financial, I build models and dashboards that help insurance teams understand their results. Before coming to Illinois, I studied mathematics at Nazarbayev University. I’ve also worked on credit risk forecasting.
+
+I graduate in May 2027 and am looking for full-time work in data science, quantitative analytics or financial risk.
 
 [LinkedIn](https://www.linkedin.com/in/aknurk/) · [Google Scholar](https://scholar.google.com/citations?user=Nh9kOBUAAAAJ&hl=en) · [Email](mailto:aknurkalilaeva@gmail.com)
 
@@ -10,7 +12,7 @@ I build statistical models and reporting tools for insurance teams. My earlier r
 
 | Project | What I investigated |
 |---|---|
-| [S&P 500 drawdown risk](https://github.com/aknurrk/Monte-Carlo-Simulation) | How much precision can we gain when estimating rare losses with a fixed simulation budget? |
+| [S&P 500 drawdown risk](https://github.com/aknurrk/Monte-Carlo-Simulation) | In a Python simulation, importance sampling cut the standard error roughly in half for the same number of paths. |
 | [Restaurant longevity](https://github.com/aknurrk/Business-Survival-Prediction) | A spline model reached about 0.70 test ROC-AUC for closure status, only slightly above logistic regression at 0.69. |
 | [Book recommendations](https://github.com/aknurrk/Book-recommendation-system) | I implemented FP-Growth on example histories and examined how reader coverage affects published benchmarks. |
 | [Handwritten digit classification](https://github.com/aknurrk/Singular-Value-Decomposition-Classification-MNIST) | A classifier using 20 basis vectors per digit achieved 95.18% test accuracy on MNIST. |
