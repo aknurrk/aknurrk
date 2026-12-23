@@ -5,26 +5,50 @@ I studied mathematics at Nazarbayev University and previously worked on credit r
 
 [LinkedIn](https://www.linkedin.com/in/aknurk/) · [Google Scholar](https://scholar.google.com/citations?user=Nh9kOBUAAAAJ&hl=en) · [Email](mailto:aknurkalilaeva@gmail.com)
 
-## Projects
+## Selected projects
 
-### [Market risk](https://github.com/aknurrk/Monte-Carlo-Simulation)
+### S&P 500 drawdown risk with Monte Carlo simulation
 
-I compared three ways to estimate the chance of a market drop. In the Python example, importance sampling cut the standard error in half for the same number of simulated paths.
+**[View presentation (PDF)](https://github.com/aknurrk/Monte-Carlo-Simulation/blob/main/Estimating%20Rare%20Losses%20with%20Monte%20Carlo%20Simulation.pdf)** · [Project files](https://github.com/aknurrk/Monte-Carlo-Simulation) · [Python simulation](https://github.com/aknurrk/Monte-Carlo-Simulation/blob/main/simulation.py)
+
+In our study, we used historical S&P 500 prices and R to estimate the probability of a **peak-to-trough decline greater than 10% within 20 trading days**. We tracked each path’s running maximum so that a drop still counted even if the index recovered by day 20.
+
+My part focused on how sample size affects estimator bias, variance, mean squared error and confidence interval coverage. I tested the methods on problems with known answers before we applied them to market data.
+
+In a separate Python simulation, I compared standard Monte Carlo, antithetic pairs and importance sampling. I shifted the return distribution to generate more large losses, then weighted each path by its likelihood ratio. With **100,000 paths per method**, importance sampling reduced the standard error from **0.0660 to 0.0328 percentage points**. Antithetic pairs made little difference.
 
 ![Standard error in percentage points](https://raw.githubusercontent.com/aknurrk/Monte-Carlo-Simulation/main/figure.svg)
 
-### [Restaurant activity on Yelp](https://github.com/aknurrk/Business-Survival-Prediction)
+### Restaurant longevity and closure risk on Yelp
 
-I used reviews and check-ins to study how long restaurants stayed active on Yelp. Gradient boosting did the best job of identifying restaurants with the longest activity histories.
+**[View presentation (PDF)](https://github.com/aknurrk/Business-Survival-Prediction/blob/main/Aknur_presentation.pdf)** · [Project files](https://github.com/aknurrk/Business-Survival-Prediction) · [Full report](https://github.com/aknurrk/Business-Survival-Prediction/blob/main/Final%20project%20analysis.pdf)
+
+I used the time between a restaurant’s first and last recorded review or check-in to measure how long it stayed active on Yelp. I built features for early customer activity, local competition and pricing, then used principal component analysis and k-means to explore how restaurants grouped together.
+
+Gradient boosting identified restaurants in the top quarter for recorded lifetime with a **test ROC-AUC of 0.836**, compared with 0.805 for random forest and 0.781 for logistic regression. I analyzed closure status separately because a restaurant can stay open long after its last review.
 
 ![Test AUC for three models](https://raw.githubusercontent.com/aknurrk/Business-Survival-Prediction/main/figure.svg)
 
-[Market risk slides](https://github.com/aknurrk/Monte-Carlo-Simulation/blob/main/Estimating%20Rare%20Losses%20with%20Monte%20Carlo%20Simulation.pdf) · [Restaurant analysis slides](https://github.com/aknurrk/Business-Survival-Prediction/blob/main/Aknur_presentation.pdf)
+### Book recommendations with FP-Growth
 
-## Other work
+**[View presentation (PDF)](https://github.com/aknurrk/Book-recommendation-system/blob/main/Book_Recommendation_Slides.pdf)** · [Project files](https://github.com/aknurrk/Book-recommendation-system) · [Python notebook](https://github.com/aknurrk/Book-recommendation-system/blob/main/FP_Growth_Analysis.ipynb)
 
-- [Book recommendations](https://github.com/aknurrk/Book-recommendation-system) · I checked how a published study counted readers who received no recommendations.
-- [Handwritten digits](https://github.com/aknurrk/Singular-Value-Decomposition-Classification-MNIST) · My classifier recognized 95.18% of the test digits using 20 patterns per digit.
-- [SQL and Python examples](https://github.com/aknurrk/aknurrk/tree/main/examples) · Repeat purchases, loan defaults and an A/B test using simulated data.
+I implemented FP-Growth on five sample reading histories and checked the frequent item counts against direct enumeration. I then examined how a published Book-Crossing study measured ranking quality using hit rate and normalized discounted cumulative gain (NDCG).
+
+The study reported a **19.9% hit rate at 10 recommendations**, compared with 10% for random ranking. Only 49.25% of readers matched a rule, so I checked how counting unmatched readers as misses changed the reported hit rate.
+
+### Handwritten digit classification with singular value decomposition
+
+[Python notebook](https://github.com/aknurrk/Singular-Value-Decomposition-Classification-MNIST/blob/main/Singular%20Value%20Decomposition%20Classification%20MNIST.ipynb) · [Results and reconstructions](https://github.com/aknurrk/Singular-Value-Decomposition-Classification-MNIST)
+
+I used 1,000 MNIST training images per digit to learn ten separate subspaces. For each test image, I projected it onto each subspace and chose the digit with the smallest reconstruction error. With **20 singular vectors per digit**, the classifier reached **95.18% test accuracy**.
+
+## Applied analytics
+
+These [SQL and Python examples](https://github.com/aknurrk/aknurrk/tree/main/examples) use simulated data.
+
+- [Credit risk](https://github.com/aknurrk/aknurrk/tree/main/examples/credit) · I compared logistic regression and gradient boosting on a later year of loans and estimated how higher default odds would affect expected losses.
+- [Customer retention](https://github.com/aknurrk/aknurrk/tree/main/examples/retention) · I used SQL window functions to group customers by first purchase and track monthly repeat orders and revenue.
+- [A/B testing](https://github.com/aknurrk/aknurrk/tree/main/examples/product) · I used confidence intervals to assess whether a conversion gain justified the risk of more support requests.
 
 I use Python, R, SQL, PySpark and Tableau. I’m an AAUW International Fellow. At COUNTRY Financial, my teams won first place in the hackathon and the case competition.
