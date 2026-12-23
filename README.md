@@ -1,11 +1,26 @@
-
 I’m a market analytics intern at COUNTRY Financial. I build models and dashboards for insurance teams. I’m also finishing my master’s in statistics at the University of Illinois Urbana-Champaign. I graduate in May 2027.
 
 I studied mathematics at Nazarbayev University and previously worked on credit risk forecasting. I’m looking for full-time roles in data science, analytics and financial risk.
 
 [LinkedIn](https://www.linkedin.com/in/aknurk/) · [Google Scholar](https://scholar.google.com/citations?user=Nh9kOBUAAAAJ&hl=en) · [Email](mailto:aknurkalilaeva@gmail.com)
 
-## Selected projects
+## Applied analytics
+
+### [Credit card default risk](https://github.com/aknurrk/aknurrk/tree/main/examples/credit) · [Charts](examples/credit/figure.svg) · [Python](examples/credit/risk.py)
+
+I compared logistic regression and gradient boosting on 30,000 credit card accounts from Taiwan. On 4,500 held-out accounts, **the highest-risk 10% included 312 of 995 defaults**. Boosting improved ROC-AUC from 0.773 to 0.790. I also checked calibration and estimated how higher default odds would affect losses under different assumptions.
+
+### [Customer retention in online retail](https://github.com/aknurrk/aknurrk/tree/main/examples/retention) · [Cohort heatmap](examples/retention/figure.svg) · [SQL](examples/retention/cohorts.sql) · [Python](examples/retention/run.py)
+
+I used SQL to turn 541,909 transaction lines into monthly customer cohorts. A Kaplan–Meier estimate put the **60-day repeat purchase rate at 31.5%**. I tested the models on later cohorts and found that even a month of purchase history gave only modest accuracy in ranking likely repeat buyers.
+
+### [Cookie Cats A/B test](https://github.com/aknurrk/aknurrk/tree/main/examples/product) · [Charts](examples/product/figure.svg) · [Python](examples/product/experiment.py)
+
+I analyzed an experiment with 90,189 players. **Day seven retention was 0.82 percentage points lower** for players assigned to the later gate. I checked the result with bootstrap intervals and adjusted for multiple comparisons. The group sizes also raised a question about the planned traffic split, which I’d verify before recommending a rollout.
+
+[Data sources, setup and tests](examples/README.md)
+
+## Statistical modeling and machine learning
 
 ### S&P 500 drawdown risk with Monte Carlo simulation
 
@@ -61,13 +76,5 @@ I used 1,000 MNIST training images per digit to learn ten separate subspaces. Fo
 ### [Image reconstruction with SVD and CUR](https://github.com/aknurrk/CUR-Factorization/blob/main/The%20CUR%20factorization.ipynb)
 
 <img src="figures/cur.svg" width="490" alt="Original grayscale image alongside its SVD and CUR approximations">
-
-## Applied analytics
-
-These [SQL and Python examples](https://github.com/aknurrk/aknurrk/tree/main/examples) use simulated data.
-
-- [Credit risk](https://github.com/aknurrk/aknurrk/tree/main/examples/credit) · I compared logistic regression and gradient boosting on a later year of loans and estimated how higher default odds would affect expected losses.
-- [Customer retention](https://github.com/aknurrk/aknurrk/tree/main/examples/retention) · I used SQL window functions to group customers by first purchase and track monthly repeat orders and revenue.
-- [A/B testing](https://github.com/aknurrk/aknurrk/tree/main/examples/product) · I used confidence intervals to assess whether a conversion gain justified the risk of more support requests.
 
 I use Python, R, SQL, PySpark and Tableau. I’m an AAUW International Fellow. At COUNTRY Financial, my teams won first place in the hackathon and the case competition.
