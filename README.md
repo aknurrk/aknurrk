@@ -1,45 +1,26 @@
-# Hi, I'm Aknur!
+# Aknur Kalilayeva
 
-I'm a master's student in Statistics at the University of Illinois Urbana-Champaign, with a background in Mathematics.
+**Market Analytics Intern at COUNTRY Financial · M.S. Statistics at UIUC · May 2027**
 
-I'm interested in understanding why things happen, how we can predict them, and how mathematical models can help us make better decisions. My projects explore business performance, financial risk, machine learning and applied mathematics.
+I build statistical models and reporting tools for insurance teams. My earlier research focused on credit risk forecasting. I studied mathematics at Nazarbayev University and am now looking for full-time roles in quantitative analytics, risk modeling and data science.
 
-## Selected Projects
+[LinkedIn](https://www.linkedin.com/in/aknurk/) · [Google Scholar](https://scholar.google.com/citations?user=Nh9kOBUAAAAJ&hl=en) · [Email](mailto:aknurkalilaeva@gmail.com)
 
-### Business Survival Prediction | Machine Learning
+## Selected work
 
-What makes some restaurants stay in business longer than others?
+| Project | What I investigated |
+|---|---|
+| [S&P 500 drawdown risk](https://github.com/aknurrk/Monte-Carlo-Simulation) | How much precision can we gain when estimating rare losses with a fixed simulation budget? |
+| [Restaurant longevity](https://github.com/aknurrk/Business-Survival-Prediction) | A spline model reached about 0.70 test ROC-AUC for closure status, only slightly above logistic regression at 0.69. |
+| [Book recommendations](https://github.com/aknurrk/Book-recommendation-system) | I implemented FP-Growth on example histories and examined how reader coverage affects published benchmarks. |
+| [Handwritten digit classification](https://github.com/aknurrk/Singular-Value-Decomposition-Classification-MNIST) | A classifier using 20 basis vectors per digit achieved 95.18% test accuracy on MNIST. |
 
-Using the Yelp Open Dataset, I explored how customer engagement, reputation, pricing and local competition relate to business longevity. The project combines feature engineering, dimensionality reduction, clustering and predictive modeling to understand business performance beyond simple correlations.
+[Market risk slides](https://github.com/aknurrk/Monte-Carlo-Simulation/blob/main/Estimating%20Rare%20Losses%20with%20Monte%20Carlo%20Simulation.pdf) · [Restaurant analysis slides](https://github.com/aknurrk/Business-Survival-Prediction/blob/main/Aknur_presentation.pdf)
 
-**Methods:** PCA, K-means, logistic regression, random forests, gradient boosting, model interpretation.
+### [Applied analytics examples](https://github.com/aknurrk/aknurrk/tree/main/examples)
 
-[Repository](https://github.com/aknurrk/Business-Survival-Prediction) | [Presentation](https://github.com/aknurrk/Business-Survival-Prediction/blob/main/Aknur_presentation.pdf)
+Three small exercises with synthetic data cover [SQL cohort retention](https://github.com/aknurrk/aknurrk/tree/main/examples/retention/cohorts.sql), [credit model calibration](https://github.com/aknurrk/aknurrk/tree/main/examples/credit/risk.py) and [A/B test launch criteria](https://github.com/aknurrk/aknurrk/tree/main/examples/product/experiment.py).
 
-### Estimating Rare Market Losses | Monte Carlo Simulation
+**Tools** · Python, R, SQL, PySpark, Tableau
 
-How likely is the S&P 500 to experience a drawdown of more than 10% within 20 trading days?
-
-I researched how different simulation techniques can estimate rare financial losses and how variance reduction can improve estimation efficiency without increasing the simulation budget.
-
-**Methods:** Monte Carlo simulation, antithetic variables, importance sampling, financial risk modeling.
-
-[Repository](https://github.com/aknurrk/Monte-Carlo-Simulation) | [Presentation](https://github.com/aknurrk/Monte-Carlo-Simulation/blob/main/Estimating%20Rare%20Losses%20with%20Monte%20Carlo%20Simulation.pdf)
-
-### Handwritten Digit Classification | Applied Linear Algebra
-
-Can we classify handwritten digits accurately without deep learning?
-
-Using singular value decomposition and class-specific subspaces, this project achieved **95.18% test accuracy** on MNIST while using only 20 basis vectors per digit class.
-
-**Methods:** Singular value decomposition, low-rank approximation, subspace classification, reconstruction error.
-
-[Repository](https://github.com/aknurrk/Singular-Value-Decomposition-Classification-MNIST)
-
-## Let's connect
-
-I'm graduating in May 2027 and exploring opportunities in data science, analytics and quantitative research.
-
-[LinkedIn](https://www.linkedin.com/in/aknurk/) | [Email](mailto:aknurkalilaeva@gmail.com)
-
-
+**Recognition** · AAUW International Fellow · First place in both COUNTRY Financial's hackathon (23 teams) and case competition (15 teams)
