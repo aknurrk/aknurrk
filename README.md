@@ -1,6 +1,6 @@
 I’m a market analytics intern at COUNTRY Financial. I build models and dashboards for insurance teams. I’m also finishing my master’s in statistics at the University of Illinois Urbana-Champaign. I graduate in May 2027.
 
-I studied mathematics at Nazarbayev University and previously worked on credit risk forecasting. I’m looking for full-time roles in data science, analytics and financial risk.
+I did my bachelors in mathematics and previously worked on credit risk forecasting. I’m looking for full-time roles in data science, analytics and financial risk.
 
 [LinkedIn](https://www.linkedin.com/in/aknurk/) · [Google Scholar](https://scholar.google.com/citations?user=Nh9kOBUAAAAJ&hl=en) · [Email](mailto:aknurkalilaeva@gmail.com)
 
