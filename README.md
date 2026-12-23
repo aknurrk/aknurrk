@@ -15,9 +15,12 @@ In our study, we used historical S&P 500 prices and R to estimate the probabilit
 
 My part focused on how sample size affects estimator bias, variance, mean squared error and confidence interval coverage. I tested the methods on problems with known answers before we applied them to market data.
 
+<img src="figures/daily-returns.svg" width="580" alt="Fitted normal distribution of S&P 500 daily log returns">
+
+*Fitted distribution of daily log returns from the original study, slide 4.*
+
 In a separate Python simulation, I compared standard Monte Carlo, antithetic pairs and importance sampling. I shifted the return distribution to generate more large losses, then weighted each path by its likelihood ratio. With **100,000 paths per method**, importance sampling reduced the standard error from **0.0660 to 0.0328 percentage points**. Antithetic pairs made little difference.
 
-![Standard error in percentage points](https://raw.githubusercontent.com/aknurrk/Monte-Carlo-Simulation/main/figure.svg)
 
 ### Restaurant longevity and closure risk on Yelp
 
@@ -27,7 +30,9 @@ I used the time between a restaurant’s first and last recorded review or check
 
 Gradient boosting identified restaurants in the top quarter for recorded lifetime with a **test ROC-AUC of 0.836**, compared with 0.805 for random forest and 0.781 for logistic regression. I analyzed closure status separately because a restaurant can stay open long after its last review.
 
-![Test AUC for three models](https://raw.githubusercontent.com/aknurrk/Business-Survival-Prediction/main/figure.svg)
+<img src="figures/yelp-checkins.svg" width="580" alt="Early check-ins and recorded business lifetime with a LOESS curve">
+
+*Each point represents one business. The blue curve shows how recorded lifetime varied with check-ins in the first six months. From slide 10.*
 
 ### Book recommendations with FP-Growth
 
@@ -37,11 +42,25 @@ I implemented FP-Growth on five sample reading histories and checked the frequen
 
 The study reported a **19.9% hit rate at 10 recommendations**, compared with 10% for random ranking. Only 49.25% of readers matched a rule, so I checked how counting unmatched readers as misses changed the reported hit rate.
 
+[![Book recommendation benchmark from presentation slide 2](https://raw.githubusercontent.com/aknurrk/Book-recommendation-system/main/top-10-hit-rate.png)](https://github.com/aknurrk/Book-recommendation-system/blob/main/Book_Recommendation_Slides.pdf)
+
 ### Handwritten digit classification with singular value decomposition
 
 [Python notebook](https://github.com/aknurrk/Singular-Value-Decomposition-Classification-MNIST/blob/main/Singular%20Value%20Decomposition%20Classification%20MNIST.ipynb) · [Results and reconstructions](https://github.com/aknurrk/Singular-Value-Decomposition-Classification-MNIST)
 
 I used 1,000 MNIST training images per digit to learn ten separate subspaces. For each test image, I projected it onto each subspace and chose the digit with the smallest reconstruction error. With **20 singular vectors per digit**, the classifier reached **95.18% test accuracy**.
+
+<img src="figures/mnist.svg" width="510" alt="Ten handwritten digits from the MNIST notebook">
+
+## More notebook figures
+
+| [Least squares with QR decomposition](https://github.com/aknurrk/Least-Squares-and-QR-Decomposition/blob/main/Least%20Squares%20%26%20QR%20Decomposition.ipynb)<br><img src="figures/least-squares.svg" width="340" alt="Least squares with QR decomposition"> | [Gaussian kernel ridge regression](https://github.com/aknurrk/Ridge-Regression/blob/main/Ridge%20Regression.ipynb)<br><img src="figures/ridge.svg" width="340" alt="Gaussian kernel ridge regression"> |
+|:---:|:---:|
+| [Linear SVM decision boundary](https://github.com/aknurrk/Classification-and-Kernel-Methods/blob/main/Classification_and_kernel_methods.ipynb)<br><img src="figures/svm.svg" width="340" alt="Linear SVM decision boundary"> | [Two moons dataset for spectral clustering](https://github.com/aknurrk/Spectral-Clustering/blob/main/Spectral%20Clustering.ipynb)<br><img src="figures/spectral.svg" width="340" alt="Two moons dataset for spectral clustering"> |
+
+### [Image reconstruction with SVD and CUR](https://github.com/aknurrk/CUR-Factorization/blob/main/The%20CUR%20factorization.ipynb)
+
+<img src="figures/cur.svg" width="490" alt="Original grayscale image alongside its SVD and CUR approximations">
 
 ## Applied analytics
 
