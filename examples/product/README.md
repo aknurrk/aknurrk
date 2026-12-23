@@ -1,5 +1,9 @@
-# Would you launch this feature?
+# A/B test results
 
-I’d wait. In this simulated test, conversion rose from 10% to 11%, but more users also contacted support. The team’s limit was an increase of 0.5 percentage points. The 95% confidence interval for the increase ran from 0.13 to 0.77 points, so the data still allow for more harm than the team agreed to accept.
+In this simulated test, conversion rose from 10% to 11%. More people also contacted support.
 
-Run `python experiment.py` with Python 3. The script uses fixed counts for two groups of 20,000 users. It calculates two-sided tests for differences in proportions and approximate 95% confidence intervals. Each user counts once per outcome. The intervals are calculated separately for each metric.
+![Changes in conversion and support contacts with 95% confidence intervals](figure.svg)
+
+I set a limit of 0.5 percentage points for the increase in support contacts. The estimate was 0.45 points, but the 95% confidence interval went up to 0.77. I’d look into why people needed help before rolling out the change.
+
+Run `python experiment.py` with Python 3. The [script](experiment.py) compares two groups of 20,000 users and calculates a separate confidence interval for each outcome.
