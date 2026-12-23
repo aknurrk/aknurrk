@@ -1,0 +1,48 @@
+Data checks
+raw_lines             541909.000000
+missing_customer      135080.000000
+exact_duplicates        5268.000000
+kept_lines            375666.000000
+invoices               17754.000000
+customers               4297.000000
+gross_gbp            8370018.450000
+km_customers            3412.000000
+complete_60d            2731.000000
+observed_60d_rate          0.306481
+training_customers      1549.000000
+test_customers           656.000000
+
+Time to repeat
+     at_risk   repeat      low     high
+30      2623 0.158900 0.146316 0.171485
+60      1907 0.314998 0.298516 0.331480
+90      1452 0.425231 0.407139 0.443322
+180      706 0.635703 0.616724 0.654683
+
+Future cohorts
+                   auc       ap    brier  predicted   actual
+Training rate 0.500000 0.342988 0.226715   0.306004 0.342988
+Logistic      0.551864 0.372771 0.225260   0.309791 0.342988
+Boosted       0.541109 0.357642 0.225923   0.309278 0.342988
+
+Paired row bootstrap, logistic AUC 95% CI
+lower   0.501985
+upper   0.597567
+
+Score quintiles
+              n  predicted  observed
+score_band                          
+1           132   0.248761  0.280303
+2           131   0.288809  0.290076
+3           131   0.309281  0.412214
+4           131   0.330315  0.358779
+5           131   0.372255  0.374046
+
+Days 31-60 target, logistic regression
+              auc       ap    brier  observed  predicted
+Day zero 0.528036 0.267165 0.183244  0.240854   0.226345
+Day 30   0.575733 0.364870 0.177846  0.240854   0.230093
+
+Added month history, paired AUC gain 95% CI
+lower   0.008298
+upper   0.092102
