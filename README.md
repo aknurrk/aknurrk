@@ -19,7 +19,7 @@ I build statistical models and reporting tools for insurance teams. My earlier r
 
 ### [Applied analytics examples](https://github.com/aknurrk/aknurrk/tree/main/examples)
 
-Three small exercises with synthetic data cover [SQL cohort retention](https://github.com/aknurrk/aknurrk/tree/main/examples/retention/cohorts.sql), [credit model calibration](https://github.com/aknurrk/aknurrk/tree/main/examples/credit/risk.py) and [A/B test launch criteria](https://github.com/aknurrk/aknurrk/tree/main/examples/product/experiment.py).
+Three small exercises with synthetic data cover [SQL cohort retention](https://github.com/aknurrk/aknurrk/blob/main/examples/retention/cohorts.sql), [credit model calibration](https://github.com/aknurrk/aknurrk/blob/main/examples/credit/risk.py) and [A/B test launch criteria](https://github.com/aknurrk/aknurrk/blob/main/examples/product/experiment.py).
 
 **Tools** · Python, R, SQL, PySpark, Tableau
 
