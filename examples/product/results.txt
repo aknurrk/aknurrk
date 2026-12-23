@@ -1,0 +1,37 @@
+Allocation check
+gate30         44700.000000
+gate40         45489.000000
+gate40_share       0.504374
+p_if_half          0.008692
+
+Retention in proportions
+                               Day 1       Day 7
+control_hits            20034.000000 8502.000000
+variant_hits            20119.000000 8279.000000
+control                     0.448188    0.190201
+variant                     0.442283    0.182000
+delta                      -0.005905   -0.008201
+relative                   -0.013176   -0.043119
+low                        -0.012392   -0.013282
+high                        0.000582   -0.003121
+p                           0.074410    0.001554
+boot_low                   -0.012354   -0.013242
+boot_high                   0.000629   -0.003107
+prob_harm                   0.962820    0.999350
+prob_loss_above_half_pp     0.606320    0.891700
+detectable_80pct            0.009279    0.007323
+holm_p                      0.074410    0.003108
+
+Rounds (exploratory)
+               rounds   control   variant     delta       low     high
+cap                                                                   
+Original 49854.000000 52.456264 51.298776 -1.157488 -3.719652 1.404675
+99.9th    1073.624000 51.030908 50.935263 -0.095644 -1.373510 1.182221
+99th       493.000000 49.135839 48.853921 -0.281918 -1.381135 0.817299
+
+Day 7 sensitivity if 789 controls were missing
+missing_control_rate_0     -0.004902
+missing_control_rate_0.1   -0.006637
+missing_control_rate_0.2   -0.008371
+missing_control_rate_0.5   -0.013575
+missing_control_rate_1     -0.022247
