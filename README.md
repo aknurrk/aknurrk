@@ -1,4 +1,3 @@
-# Aknur
 
 I’m a market analytics intern at COUNTRY Financial. I build models and dashboards for insurance teams. I’m also finishing my master’s in statistics at the University of Illinois Urbana-Champaign. I graduate in May 2027.
 
