@@ -4,21 +4,6 @@ I studied mathematics at Nazarbayev University and previously worked on credit r
 
 [LinkedIn](https://www.linkedin.com/in/aknurk/) · [Google Scholar](https://scholar.google.com/citations?user=Nh9kOBUAAAAJ&hl=en) · [Email](mailto:aknurkalilaeva@gmail.com)
 
-## Applied analytics
-
-### [Credit card default risk](https://github.com/aknurrk/aknurrk/tree/main/examples/credit) · [Charts](examples/credit/figure.svg) · [Python](examples/credit/risk.py)
-
-I compared logistic regression and gradient boosting on 30,000 credit card accounts from Taiwan. On 4,500 held-out accounts, **the highest-risk 10% included 312 of 995 defaults**. Boosting improved ROC-AUC from 0.773 to 0.790. I also checked calibration and estimated how higher default odds would affect losses under different assumptions.
-
-### [Customer retention in online retail](https://github.com/aknurrk/aknurrk/tree/main/examples/retention) · [Cohort heatmap](examples/retention/figure.svg) · [SQL](examples/retention/cohorts.sql) · [Python](examples/retention/run.py)
-
-I used SQL to turn 541,909 transaction lines into monthly customer cohorts. A Kaplan–Meier estimate put the **60-day repeat purchase rate at 31.5%**. I tested the models on later cohorts and found that even a month of purchase history gave only modest accuracy in ranking likely repeat buyers.
-
-### [Cookie Cats A/B test](https://github.com/aknurrk/aknurrk/tree/main/examples/product) · [Charts](examples/product/figure.svg) · [Python](examples/product/experiment.py)
-
-I analyzed an experiment with 90,189 players. **Day seven retention was 0.82 percentage points lower** for players assigned to the later gate. I checked the result with bootstrap intervals and adjusted for multiple comparisons. The group sizes also raised a question about the planned traffic split, which I’d verify before recommending a rollout.
-
-[Data sources, setup and tests](examples/README.md)
 
 ## Statistical modeling and machine learning
 
@@ -66,6 +51,22 @@ The study reported a **19.9% hit rate at 10 recommendations**, compared with 10%
 I used 1,000 MNIST training images per digit to learn ten separate subspaces. For each test image, I projected it onto each subspace and chose the digit with the smallest reconstruction error. With **20 singular vectors per digit**, the classifier reached **95.18% test accuracy**.
 
 <img src="figures/mnist.svg" width="510" alt="Ten handwritten digits from the MNIST notebook">
+
+## Applied analytics
+
+### [Credit card default risk](https://github.com/aknurrk/aknurrk/tree/main/examples/credit) · [Charts](examples/credit/figure.svg) · [Python](examples/credit/risk.py)
+
+I compared logistic regression and gradient boosting on 30,000 credit card accounts from Taiwan. On 4,500 held-out accounts, **the highest-risk 10% included 312 of 995 defaults**. Boosting improved ROC-AUC from 0.773 to 0.790. I also checked calibration and estimated how higher default odds would affect losses under different assumptions.
+
+### [Customer retention in online retail](https://github.com/aknurrk/aknurrk/tree/main/examples/retention) · [Cohort heatmap](examples/retention/figure.svg) · [SQL](examples/retention/cohorts.sql) · [Python](examples/retention/run.py)
+
+I used SQL to turn 541,909 transaction lines into monthly customer cohorts. A Kaplan–Meier estimate put the **60-day repeat purchase rate at 31.5%**. I tested the models on later cohorts and found that even a month of purchase history gave only modest accuracy in ranking likely repeat buyers.
+
+### [Cookie Cats A/B test](https://github.com/aknurrk/aknurrk/tree/main/examples/product) · [Charts](examples/product/figure.svg) · [Python](examples/product/experiment.py)
+
+I analyzed an experiment with 90,189 players. **Day seven retention was 0.82 percentage points lower** for players assigned to the later gate. I checked the result with bootstrap intervals and adjusted for multiple comparisons. The group sizes also raised a question about the planned traffic split, which I’d verify before recommending a rollout.
+
+[Data sources, setup and tests](examples/README.md) 
 
 ## More notebook figures
 
