@@ -1,7 +1,9 @@
-# How many customers come back?
+# Repeat purchases
 
-In this simulated store, 200 customers made their first purchase in January. Of those, 110 bought something in February and 87 bought something in March. A customer can skip February and still count in March.
+In this example, 200 customers placed their first order in January. Of those customers, 110 ordered again in February and 87 in March. Someone who skipped February could still count in March.
 
-Run `python run.py` here using Python 3. It generates sample orders, runs [the SQL query](cohorts.sql) in SQLite and writes `cohorts.csv`.
+![Customers from the January group who ordered each month](figure.svg)
 
-Each row follows one group of customers for one month. The query counts a customer once even if they placed several paid orders. Revenue includes every paid order. Months beyond the observation window are left out.
+The [SQL query](cohorts.sql) groups customers by the month of their first paid order. It counts each customer once per month and includes all their paid orders in revenue.
+
+Run `python run.py` to generate sample orders, run the query in SQLite and save the results to `cohorts.csv`. You only need Python 3.
