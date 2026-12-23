@@ -1,0 +1,45 @@
+Validation log loss by leaves and iterations
+7   60    0.429910
+    120   0.429500
+15  60    0.429310
+    120   0.429313
+31  60    0.428817
+    120   0.430184
+
+Holdout
+                auc       ap    brier  logloss  mean_pd   actual
+Constant   0.500000 0.221111 0.172221 0.528311 0.221200 0.221111
+Logistic   0.772551 0.518050 0.138708 0.441381 0.219961 0.221111
+Boosted    0.789520 0.551029 0.134668 0.426564 0.220405 0.221111
+Calibrated 0.789520 0.551029 0.134710 0.426672 0.226630 0.221111
+
+Paired 95% bootstrap CI, AUC difference vs logistic
+     lower    upper
+0 0.009236 0.025754
+
+Review capacity
+     share    n  defaults  precision   recall     lift
+0 0.050000  225       165   0.733333 0.165829 3.316583
+1 0.100000  450       312   0.693333 0.313568 3.135678
+2 0.200000  900       499   0.554444 0.501508 2.507538
+
+Permutation importance
+                       mean_drop       sd
+Credit line             0.004976 0.001578
+Payments                0.035770 0.005911
+Bills and utilization   0.036410 0.004052
+Payment history         0.187194 0.007815
+
+Scenario assumptions
+   odds_multiplier   avg_pd  expected_defaults       loss_NTD
+0         1.000000 0.226630        1019.836966 4589266.348956
+1         1.500000 0.286147        1287.662671 5794482.021674
+2         2.000000 0.333722        1501.746780 6757860.508126
+
+Age audit (excluded from training)
+           accounts  predicted  observed
+age                                     
+(0, 29]        1441   0.242537  0.229702
+(29, 44]       2271   0.214257  0.208719
+(44, 59]        741   0.230900  0.237517
+(59, 120]        47   0.269485  0.297872
