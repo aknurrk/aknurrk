@@ -1,11 +1,11 @@
-# Can a credit model rank loans well and still underestimate risk?
+# Loan defaults
 
-Yes. In this synthetic example, logistic regression predicted an average default probability of 7.0%. The actual share of simulated borrowers who defaulted was 8.9%. Gradient boosting missed by almost as much.
+I trained two models on simulated loans from 2019 through 2022. I left a year for borrowers to make payments and tested the models on 4,000 loans from 2024.
 
-I’d check how closely predictions match observed defaults across risk bands before using either model to estimate losses.
+Both models expected about 7% of borrowers to default. In the test data, 8.9% did. I built a gradual increase in default risk into the simulation.
 
-## Run the example
+![Predicted and observed default rates](figure.svg)
 
-Run `python -m pip install -r requirements.txt`, then `python risk.py`. The script trains on loans through 2022, allows a year for outcomes to become known and tests on 2024 loans. Default risk rises over time by design.
+The [script](risk.py) also estimates losses if the odds of default rise by 50% or double. Each loan has a $10,000 balance and loses 45% of that balance if the borrower defaults.
 
-The stress test multiplies default odds by 1, 1.5 and 2. It assumes $10,000 outstanding per loan and a 45% loss if the borrower defaults.
+Run `python -m pip install -r requirements.txt`, then `python risk.py`.
