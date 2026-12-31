@@ -8,6 +8,10 @@ I used a review queue to measure the practical value of ranking accounts. The da
 
 ![Default calibration, cumulative capture, grouped permutation importance and loss scenarios](figure.svg)
 
+## Why compare two models?
+
+Logistic regression gave me a baseline I could explain. I used gradient boosting to test whether combinations of late payments, balances and utilization could improve the ranking. I evaluated both on the same accounts and counted defaults at fixed review limits because the team can only inspect a fraction of the portfolio.
+
 ## How much does a larger queue buy?
 
 | Share reviewed | Accounts | Defaults found | Precision | Share of defaults found |
@@ -45,3 +49,16 @@ This is a historical model comparison. A lending application would need current 
 ## Source
 
 I. Yeh (2009), [Default of Credit Card Clients](https://doi.org/10.24432/C55S3H), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The script derives features and reports aggregate results.
+
+## Reproduce the analysis
+
+From a fresh clone of [aknurrk/aknurrk](https://github.com/aknurrk/aknurrk), use Python 3.12 in a virtual environment.
+
+```sh
+cd examples
+python -m pip install -r requirements.txt
+python -m unittest -v test_analysis
+python -m credit.risk
+```
+
+The analysis downloads the source archive, checks its digest and regenerates [results.txt](results.txt) and [figure.svg](figure.svg). [Offline data setup](../README.md#run-locally).

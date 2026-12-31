@@ -6,6 +6,10 @@
 
 ![Day one and seven retention, confidence intervals, distribution of rounds and outlier sensitivity](figure.svg)
 
+## Why use two retention measures?
+
+Day one measures the initial return. Day seven helps check whether the effect lasts beyond the first session. I used confidence intervals to show the size of each difference and Holm’s adjustment to account for testing two outcomes. The Python analysis also resamples each group so the conclusion can be checked against a second interval estimate.
+
 ## What changed?
 
 I compared all 90,189 players by assigned version, including players who never reached a gate. Filtering on rounds played could bias the comparison because the gate itself might affect play.
@@ -39,3 +43,16 @@ All uncertainty estimates assume independent users and valid assignment. None ca
 ## Source
 
 [Mobile Games A/B Testing with Cookie Cats](https://www.kaggle.com/datasets/yufengsui/mobile-games-ab-testing), published on Kaggle by Yufeng Sui. The analysis downloads the archive and publishes aggregate results only.
+
+## Reproduce the analysis
+
+From a fresh clone of [aknurrk/aknurrk](https://github.com/aknurrk/aknurrk), use Python 3.12 in a virtual environment.
+
+```sh
+cd examples
+python -m pip install -r requirements.txt
+python -m unittest -v test_analysis
+python -m product.experiment
+```
+
+The analysis downloads the source archive, checks its digest and regenerates [results.txt](results.txt) and [figure.svg](figure.svg). [Offline data setup](../README.md#run-locally).

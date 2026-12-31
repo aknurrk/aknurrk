@@ -1,38 +1,55 @@
-I’m a market analytics intern at COUNTRY Financial. I build models and dashboards for insurance teams. I’m also finishing my master’s in statistics at the University of Illinois Urbana-Champaign. I graduate in May 2027.
+# Aknur Kalilayeva
 
-I did my bachelors in mathematics and previously worked on credit risk forecasting. I’m looking for full-time roles in data science, analytics and financial risk.
+I build insurance risk models and Tableau dashboards at COUNTRY Financial. I’m finishing an M.S. in Statistics at the University of Illinois Urbana-Champaign and looking for full-time roles in data science, analytics and financial risk after **May 2027**.
 
 [LinkedIn](https://www.linkedin.com/in/aknurk/) · [Google Scholar](https://scholar.google.com/citations?user=Nh9kOBUAAAAJ&hl=en) · [Email](mailto:aknurkalilaeva@gmail.com)
 
+## Selected projects
 
-## Statistical modeling and machine learning
+| Question | What I found | Explore |
+|---|---|---|
+| [Which credit accounts should a team review first?](https://github.com/aknurrk/aknurrk/tree/main/examples/credit) | The highest-risk 10% of accounts included **312 of 995 defaults**. Expanding the queue by 450 accounts found 187 more. | [Python](https://github.com/aknurrk/aknurrk/blob/main/examples/credit/risk.py) · [Charts](https://github.com/aknurrk/aknurrk/blob/main/examples/credit/figure.svg) |
+| [What drove November’s retail sales increase?](https://github.com/aknurrk/aknurrk/tree/main/examples/retention) | Returning customers spent **£158,857 more**, offsetting a £38,294 fall in sales to first-seen buyers. | [SQL](https://github.com/aknurrk/aknurrk/blob/main/examples/retention/sales.sql) · [Dashboard](https://github.com/aknurrk/aknurrk/tree/main/examples/retention#monthly-sales-dashboard) |
+| [Should a game move its first gate from level 30 to 40?](https://github.com/aknurrk/aknurrk/tree/main/examples/product) | Day-seven retention was **0.82 percentage points lower** in the later-gate group. I’d verify assignment before changing the game. | [A/B test](https://github.com/aknurrk/aknurrk/blob/main/examples/product/experiment.py) · [Results](https://github.com/aknurrk/aknurrk/blob/main/examples/product/results.txt) |
+| [How precisely can we estimate market drawdowns?](https://github.com/aknurrk/Monte-Carlo-Simulation) | Importance sampling **halved the standard error** at a fixed budget of 100,000 paths. An overly aggressive shift made results less stable. | [Python](https://github.com/aknurrk/Monte-Carlo-Simulation/blob/main/sensitivity.py) · [Slides](https://github.com/aknurrk/Monte-Carlo-Simulation/blob/main/Estimating%20Rare%20Losses%20with%20Monte%20Carlo%20Simulation.pdf) |
 
-### S&P 500 drawdown risk with Monte Carlo simulation
+[Run the analytics projects locally](https://github.com/aknurrk/aknurrk/tree/main/examples#run-locally) · [Data sources](https://github.com/aknurrk/aknurrk/tree/main/examples#data-sources)
 
-**[View presentation (PDF)](https://github.com/aknurrk/Monte-Carlo-Simulation/blob/main/Estimating%20Rare%20Losses%20with%20Monte%20Carlo%20Simulation.pdf)** · [Project files](https://github.com/aknurrk/Monte-Carlo-Simulation) · [Python simulation](https://github.com/aknurrk/Monte-Carlo-Simulation/blob/main/simulation.py)
+## When should a retailer send a reminder?
 
-In our study, we used historical S&P 500 prices and R to estimate the probability of a **peak-to-trough decline greater than 10% within 20 trading days**. We tracked each path’s running maximum so that a drop still counted even if the index recovered by day 20.
+I used SQL window functions to group **541,909 transaction lines** by each customer’s first recorded purchase. Customers who arrived late in the year had less time to return, so I used a Kaplan–Meier estimate to account for their shorter follow-up.
 
-My part focused on how sample size affects estimator bias, variance, mean squared error and confidence interval coverage. I tested the methods on problems with known answers before we applied them to market data.
+[![Cohort heatmap, cumulative repeat purchases and model calibration](https://raw.githubusercontent.com/aknurrk/aknurrk/main/examples/retention/figure.svg)](https://github.com/aknurrk/aknurrk/tree/main/examples/retention)
 
-<img src="figures/daily-returns.svg" width="580" alt="Fitted normal distribution of S&P 500 daily log returns">
+An estimated **31.5%** returned within 60 days. Even with a month of history, the model ranked future buyers only slightly better than chance. I’d test a day-30 reminder against a no-message group before using those scores to offer discounts.
 
-*Fitted distribution of daily log returns from the original study, slide 4.*
+[See the cohort query](https://github.com/aknurrk/aknurrk/blob/main/examples/retention/cohorts.sql) · [Review the time-based validation](https://github.com/aknurrk/aknurrk/tree/main/examples/retention#what-changes-after-a-month)
 
-In a separate Python simulation, I compared standard Monte Carlo, antithetic pairs and importance sampling. I shifted the return distribution to generate more large losses, then weighted each path by its likelihood ratio. With **100,000 paths per method**, importance sampling reduced the standard error from **0.0660 to 0.0328 percentage points**. Antithetic pairs made little difference.
+## University projects and research
 
+### S&P 500 drawdowns
 
-### Restaurant longevity and closure risk on Yelp
+Our UIUC team studied how often the index could fall more than 10% from a previous peak within 20 trading days, even if it recovered by the end of the period. **My contribution** was to test the estimators in R on problems with known answers. I ran at least 500 replications per setting to check how sample size affected errors and confidence interval coverage.
 
-**[View presentation (PDF)](https://github.com/aknurrk/Business-Survival-Prediction/blob/main/Aknur_presentation.pdf)** · [Project files](https://github.com/aknurrk/Business-Survival-Prediction) · [Full report](https://github.com/aknurrk/Business-Survival-Prediction/blob/main/Final%20project%20analysis.pdf)
+[Original presentation](https://github.com/aknurrk/Monte-Carlo-Simulation/blob/main/Estimating%20Rare%20Losses%20with%20Monte%20Carlo%20Simulation.pdf) · [Separate Python experiments](https://github.com/aknurrk/Monte-Carlo-Simulation)
 
-I used the time between a restaurant’s first and last recorded review or check-in to measure how long it stayed active on Yelp. I built features for early customer activity, local competition and pricing, then used principal component analysis and k-means to explore how restaurants grouped together.
+<details>
+<summary>See the return distribution from the presentation</summary>
 
-Gradient boosting identified restaurants in the top quarter for recorded lifetime with a **test ROC-AUC of 0.836**, compared with 0.805 for random forest and 0.781 for logistic regression. I analyzed closure status separately because a restaurant can stay open long after its last review.
+<img src="figures/daily-returns.svg" width="580" alt="Fitted distribution of S&P 500 daily log returns from slide four">
 
-<img src="figures/yelp-checkins.svg" width="580" alt="Early check-ins and recorded business lifetime with a LOESS curve">
+</details>
 
-*Each point represents one business. The blue curve shows how recorded lifetime varied with check-ins in the first six months. From slide 10.*
+### Restaurant activity on Yelp
+
+I compared three models for identifying restaurants in the longest-lived quarter of Yelp activity histories. Gradient boosting scored **0.836 test ROC-AUC**, compared with 0.781 for logistic regression. A restaurant can stay open after its last review, so I analyzed closure separately.
+
+[Slides](https://github.com/aknurrk/Business-Survival-Prediction/blob/main/Aknur_presentation.pdf) · [Report](https://github.com/aknurrk/Business-Survival-Prediction/blob/main/Final%20project%20analysis.pdf) · [Python example](https://github.com/aknurrk/Business-Survival-Prediction)
+
+<img src="figures/yelp-checkins.svg" width="540" alt="Restaurant activity history versus check-ins in the first six months">
+
+<details>
+<summary>Book recommendations, digit recognition and numerical methods</summary>
 
 ### Book recommendations with FP-Growth
 
@@ -52,23 +69,7 @@ I used 1,000 MNIST training images per digit to learn ten separate subspaces. Fo
 
 <img src="figures/mnist.svg" width="510" alt="Ten handwritten digits from the MNIST notebook">
 
-## Applied analytics
-
-### [Credit card default risk](https://github.com/aknurrk/aknurrk/tree/main/examples/credit) · [Charts](examples/credit/figure.svg) · [Python](examples/credit/risk.py)
-
-I compared logistic regression and gradient boosting on 30,000 credit card accounts from Taiwan. On 4,500 held-out accounts, **the highest-risk 10% included 312 of 995 defaults**. Boosting improved ROC-AUC from 0.773 to 0.790. I also checked calibration and estimated how higher default odds would affect losses under different assumptions.
-
-### [Customer retention in online retail](https://github.com/aknurrk/aknurrk/tree/main/examples/retention) · [Cohort heatmap](examples/retention/figure.svg) · [SQL](examples/retention/cohorts.sql) · [Python](examples/retention/run.py)
-
-I used SQL to turn 541,909 transaction lines into monthly customer cohorts. A Kaplan–Meier estimate put the **60-day repeat purchase rate at 31.5%**. I tested the models on later cohorts and found that even a month of purchase history gave only modest accuracy in ranking likely repeat buyers.
-
-### [Cookie Cats A/B test](https://github.com/aknurrk/aknurrk/tree/main/examples/product) · [Charts](examples/product/figure.svg) · [Python](examples/product/experiment.py)
-
-I analyzed an experiment with 90,189 players. **Day seven retention was 0.82 percentage points lower** for players assigned to the later gate. I checked the result with bootstrap intervals and adjusted for multiple comparisons. The group sizes also raised a question about the planned traffic split, which I’d verify before recommending a rollout.
-
-[Data sources, setup and tests](examples/README.md) 
-
-## More notebook figures
+### Numerical methods and classification
 
 | [Least squares with QR decomposition](https://github.com/aknurrk/Least-Squares-and-QR-Decomposition/blob/main/Least%20Squares%20%26%20QR%20Decomposition.ipynb)<br><img src="figures/least-squares.svg" width="340" alt="Least squares with QR decomposition"> | [Gaussian kernel ridge regression](https://github.com/aknurrk/Ridge-Regression/blob/main/Ridge%20Regression.ipynb)<br><img src="figures/ridge.svg" width="340" alt="Gaussian kernel ridge regression"> |
 |:---:|:---:|
@@ -78,4 +79,6 @@ I analyzed an experiment with 90,189 players. **Day seven retention was 0.82 per
 
 <img src="figures/cur.svg" width="490" alt="Original grayscale image alongside its SVD and CUR approximations">
 
-I use Python, R, SQL, PySpark and Tableau. I’m an AAUW International Fellow. At COUNTRY Financial, my teams won first place in the hackathon and the case competition.
+</details>
+
+I studied mathematics at Nazarbayev University, where I worked on credit risk forecasting. I’m an AAUW International Fellow and co-authored a [paper on dimensional accuracy in 3D printing](https://doi.org/10.3390/polym16233311). At COUNTRY Financial, my teams placed first in the intern hackathon and case study competition.

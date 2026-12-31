@@ -8,6 +8,16 @@ I looked at 541,909 transaction lines from a UK retailer and compared two ways t
 
 ![Monthly retention by cohort, cumulative repeat purchases and predicted versus observed rates](figure.svg)
 
+## Monthly sales dashboard
+
+**November 2011 gross sales rose by £120,563 from October.** Sales from returning buyers grew by £158,857 while sales from buyers first recorded that month fell by £38,294. I’d look at repeat purchasing and seasonal demand before crediting customer acquisition.
+
+[Download the dashboard](https://raw.githubusercontent.com/aknurrk/aknurrk/main/examples/retention/dashboard.html) · [SQL query](sales.sql) · [Python builder](dashboard.py) · [Checks](test_sales.py)
+
+Save the HTML file and open it in a browser. Choose a month to compare sales with the prior month. The dashboard runs offline. To rebuild it with Python 3.12, run `python examples/retention/dashboard.py` from the repository root. It uses the included [monthly aggregates](monthly.csv) and the standard library.
+
+I used SQLite to group cohorts by calendar month and `LAG` to calculate monthly changes. Python checks for duplicate or missing cells and reconciles the change in each segment to the total in pence. First seen means a buyer’s earliest month in this extract. The data starts in December 2010 and excludes refunds and purchases without customer IDs.
+
 ## Reading the heatmap
 
 Each row starts with the month a customer first appeared in the data. The number in parentheses is the size of that group. In December 2010, 885 customers made a purchase. Of those, 324 bought again in January and 286 in February. A customer can skip January and still count in February.
@@ -63,3 +73,17 @@ The AUC gain was 0.048, with a paired 95% bootstrap interval of 0.008 to 0.092 a
 ## Source
 
 D. Chen (2015), [Online Retail](https://doi.org/10.24432/C5BW33), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The downloadable CSV contains monthly aggregates derived from the original invoices.
+
+## Reproduce the analysis
+
+From a fresh clone of [aknurrk/aknurrk](https://github.com/aknurrk/aknurrk), use Python 3.12 in a virtual environment.
+
+```sh
+cd examples
+python -m pip install -r requirements.txt
+python -m unittest -v test_analysis retention.test_sales
+python -m retention.run
+python -m retention.dashboard
+```
+
+The analysis downloads the source archive, checks its digest and regenerates [results.txt](results.txt) and [figure.svg](figure.svg). [Offline data setup](../README.md#run-locally).
