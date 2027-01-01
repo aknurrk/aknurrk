@@ -2,7 +2,7 @@
 
 [SQL](cohorts.sql) · [Python](run.py) · [Cohort data](monthly.csv) · [Model results](results.txt) · [Run locally](../README.md#run-locally)
 
-**About 31.5% of customers returned within 60 days of their first observed purchase.** That tells us when to test a reminder. It tells us much less about who should receive one.
+About 31.5% of customers returned within 60 days of their first observed purchase. That tells us when to test a reminder. It tells us much less about who should receive one.
 
 I looked at 541,909 transaction lines from a UK retailer and compared two ways to plan a retention campaign. The first uses purchase history to pick customers. The second uses the time since the first order to decide when to contact them.
 
@@ -10,7 +10,7 @@ I looked at 541,909 transaction lines from a UK retailer and compared two ways t
 
 ## Monthly sales dashboard
 
-**November 2011 gross sales rose by £120,563 from October.** Sales from returning buyers grew by £158,857 while sales from buyers first recorded that month fell by £38,294. I’d look at repeat purchasing and seasonal demand before crediting customer acquisition.
+November 2011 gross sales rose by £120,563 from October. Sales from returning buyers grew by £158,857 while sales from buyers first recorded that month fell by £38,294. I’d look at repeat purchasing and seasonal demand before crediting customer acquisition.
 
 [Download the dashboard](https://raw.githubusercontent.com/aknurrk/aknurrk/main/examples/retention/dashboard.html) · [SQL query](sales.sql) · [Python builder](dashboard.py) · [Checks](test_sales.py)
 
@@ -26,13 +26,13 @@ The denominator stays fixed. A blank cell means the retailer’s records end bef
 
 ## Timing a second purchase
 
-For 3,412 customers first observed from January onward, I measured days until their next purchase on a different date. I used a Kaplan–Meier estimate because customers who first appeared in November had much less follow-up time than those who appeared in January.
+For 3,412 customers first observed from January onward, I measured days until their next purchase on a different date. I used a Kaplan-Meier estimate because customers who first appeared in November had much less follow-up time than those who appeared in January.
 
 | Days since first purchase | Estimated share who returned | Pointwise 95% interval |
 |---|---:|---:|
-| 30 | 15.9% | 14.6–17.1% |
-| 60 | 31.5% | 29.9–33.1% |
-| 90 | 42.5% | 40.7–44.3% |
+| 30 | 15.9% | 14.6-17.1% |
+| 60 | 31.5% | 29.9-33.1% |
+| 90 | 42.5% | 40.7-44.3% |
 
 Among the 2,731 customers with at least 60 days of follow-up, 30.6% returned within 60 days. The small difference is reassuring, although holiday demand could still affect both estimates. The intervals use Greenwood’s variance and a normal approximation.
 
@@ -42,7 +42,7 @@ I trained on 1,549 customers first seen from January through April 2011. The 60-
 
 The model only knew first-day spend, order count, units, unique products and whether the customer was in the UK. It could not see any future purchases.
 
-| Predicting a return on days 1–60 | ROC-AUC | Average precision | Brier score ↓ |
+| Predicting a return on days 1-60 | ROC-AUC | Average precision | Brier score ↓ |
 |---|---:|---:|---:|
 | Training repeat rate | 0.500 | 0.343 | 0.2267 |
 | Logistic regression | 0.552 | 0.373 | 0.2253 |
@@ -52,7 +52,7 @@ The logistic model’s top fifth returned at a rate of 37.4%. The middle fifth r
 
 ## What changes after a month?
 
-I ran a second comparison with the **same target for both models**. Would the customer buy on days 31–60? The first model used only day zero. The second added recency, number of purchase days and total spend through day 30.
+I ran a second comparison with the same target for both models. Would the customer buy on days 31-60? The first model used only day zero. The second added recency, number of purchase days and total spend through day 30.
 
 | Information available | ROC-AUC | Average precision |
 |---|---:|---:|
@@ -61,7 +61,7 @@ I ran a second comparison with the **same target for both models**. Would the cu
 
 The AUC gain was 0.048, with a paired 95% bootstrap interval of 0.008 to 0.092 across 1,000 resamples. The extra history helped, but neither model tells us who will buy *because* of a reminder.
 
-**Next test.** Randomly assign eligible customers who have not returned by day 30 to a reminder or no message. Measure incremental gross margin per customer over the next 30 days. That requires cost and refund data beyond this file.
+Next test. Randomly assign eligible customers who have not returned by day 30 to a reminder or no message. Measure incremental gross margin per customer over the next 30 days. That requires cost and refund data beyond this file.
 
 ## Data checks
 
