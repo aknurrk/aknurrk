@@ -2,7 +2,7 @@
 
 [Python analysis](experiment.py) · [Statistical output](results.txt) · [Kaggle dataset](https://www.kaggle.com/datasets/yufengsui/mobile-games-ab-testing) · [Run locally](../README.md#run-locally)
 
-**I would keep the first gate at level 30 while checking the experiment logs.** Players assigned to level 40 returned less often on day seven. The difference amounts to about 82 fewer returning players per 10,000 installs. The group sizes also raise a question about how players entered the experiment.
+I would keep the first gate at level 30 while checking the experiment logs. Players assigned to level 40 returned less often on day seven. The difference amounts to about 82 fewer returning players per 10,000 installs. The group sizes also raise a question about how players entered the experiment.
 
 ![Day one and seven retention, confidence intervals, distribution of rounds and outlier sensitivity](figure.svg)
 
@@ -23,7 +23,7 @@ Day seven retention fell by 4.31% relative to the level 30 group. On day one the
 
 ## Check the split before making a causal claim
 
-The file contains 44,700 players in the level 30 group and 45,489 in the level 40 group. **If the plan was a 50/50 split**, an exact two-sided binomial test gives p = 0.0087. The file does not include the intended ratio or assignment logs.
+The file contains 44,700 players in the level 30 group and 45,489 in the level 40 group. If the plan was a 50/50 split, an exact two-sided binomial test gives p = 0.0087. The file does not include the intended ratio or assignment logs.
 
 I would check the planned allocation, duplicate installs, event delivery and whether every install had seven days of follow-up. As one sensitivity check, suppose all 789 extra observations needed to balance the arms were missing level 30 users and none returned. The difference would still be −0.49 points. Other kinds of missing data could change the result.
 
