@@ -2,7 +2,7 @@
 
 [Model code](risk.py) · [Full results](results.txt) · [Data](https://doi.org/10.24432/C55S3H) · [Run locally](../README.md#run-locally)
 
-**With capacity to review 450 of 4,500 accounts, the model flagged 312 of the 995 accounts that defaulted the next month.** That is about three times as many as a random sample of the same size would catch. It also flagged 138 accounts that did not default.
+With capacity to review 450 of 4,500 accounts, the model flagged 312 of the 995 accounts that defaulted the next month. That is about three times as many as a random sample of the same size would catch. It also flagged 138 accounts that did not default.
 
 I used a review queue to measure the practical value of ranking accounts. The dataset has no record of outreach or intervention, so it cannot tell us whether a review would have prevented a default.
 
