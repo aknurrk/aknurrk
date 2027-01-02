@@ -48,73 +48,110 @@ def money(pence, signed=False):
 
 
 def render(rows):
-    labels = [date.fromisoformat(r["month"]).strftime("%b %Y") for r in rows]
-    options, panels = [], []
-    peak = max(r["sales"] for r in rows) or 1
-    for i in range(1, len(rows)):
-        current, prior = rows[i], rows[i - 1]
-        selected = i == len(rows) - 1
-        options.append(f'<option value="{i}" {"selected" if selected else ""}>{labels[i]}</option>')
-        bars = []
-        for j, r in enumerate(rows):
-            bars.append(f"""<div class="row {'focus' if j == i else ''}">
-            <span>{labels[j]}</span><div class="strip">
-            <i style="width:{100*r['repeat_sales']/peak:.3f}%"></i>
-            <i style="width:{100*r['first_sales']/peak:.3f}%"></i></div>
-            <span>{money(r['sales'])}</span></div>""")
-        change = current["change"]
-        rate = f'{change/prior["sales"]:+.1%}' if prior["sales"] else "No base"
+    labels = [date.fromisoformat(r["month"]) for r in rows]
+    options, bars, panels = [], [], []
+    # Display sales on a common axis, even as the comparison month changes.
+    step = max(1, (max(r["sales"] for r in rows) + 39999999) // 40000000) * 10000000
+    def tick(pence):
+        if not pence:
+            return "£0"
+        if pence >= 100000000:
+            return f"£{pence/100000000:g}m"
+        return f"£{pence//100000:,}k"
+
+    guides = "".join(
+        f'<div class="guide" style="bottom:{25*k}%"><span>{tick(k*step)}</span></div>'
+        for k in range(5))
+    for i, row in enumerate(rows):
+        caption = labels[i].strftime("%b %Y")
+        tip = (f'{caption} · Returning {money(row["repeat_sales"])} · '
+               f'First seen {money(row["first_sales"])}')
+        bars.append(f"""<button title="{tip}" aria-label="{tip}" data-id="{i}" {'' if i else 'disabled'}>
+          <span class="new" style="height:{25*row['first_sales']/step:.5f}%"></span>
+          <span class="repeat" style="height:{25*row['repeat_sales']/step:.5f}%"></span>
+          <span class="month">{caption[:3]}</span></button>""")
+        if not i:
+            continue
+        last = i == len(rows)-1
+        options.append(f'<option value="{i}" {"selected" if last else ""}>{caption}</option>')
+        prior = rows[i-1]
         body = []
         for label, key, delta, buyers in [
-                ("Returning", "repeat_sales", "repeat_change", current["buyers"] - current["first_buyers"]),
-                ("First seen", "first_sales", "first_change", current["first_buyers"]),
-                ("All buyers", "sales", "change", current["buyers"])]:
-            body.append(f"""<tr><th>{label}</th><td>{buyers:,}</td>
-            <td>{money(current[key])}</td><td>{money(current[delta], True)}</td></tr>""")
-        panels.append(f"""<section id="m{i}" {'' if selected else 'hidden'}>
-        <h1>{money(current['sales'])} <small>{rate}</small></h1>
-        <p>Gross sales in {labels[i]} · {money(change, True)} vs {labels[i-1]}</p>
-        <h2>Where did the change come from?</h2>
-        <table><thead><tr><th>Group</th><th>Buyers</th><th>Sales</th><th>Change</th></tr></thead>
-        <tbody>{''.join(body)}</tbody></table>
-        <h2>Gross sales by month</h2>
-        <div class="legend"><b>●</b> Returning &nbsp; <b>●</b> First seen</div>
-        {''.join(bars)}</section>""")
-    return TEMPLATE.replace("OPTIONS", "".join(options)).replace("PANELS", "".join(panels))
+                ("Returning", "repeat_sales", "repeat_change", row["buyers"] - row["first_buyers"]),
+                ("First seen", "first_sales", "first_change", row["first_buyers"]),
+                ("All buyers", "sales", "change", row["buyers"])]:
+            body.append(f"""<tr><th scope="row">{label}</th><td>{buyers:,}</td>
+              <td class="prior">{money(prior[key])}</td><td>{money(row[key])}</td>
+              <td>{money(row[delta], True)}</td></tr>""")
+        panels.append(f"""<section id="m{i}" {'' if last else 'hidden'}>
+          <table><thead><tr><th>Customer group</th><th>Buyers</th>
+          <th class="prior">{labels[i-1]:%b} sales</th><th>{labels[i]:%b} sales</th>
+          <th>Change</th></tr></thead><tbody>{''.join(body)}</tbody></table></section>""")
+    return (TEMPLATE.replace("OPTIONS", "".join(options)).replace("GUIDES", guides)
+            .replace("BARS", "".join(bars)).replace("PANELS", "".join(panels))
+            .replace("PERIOD", f"{labels[0]:%b %Y} - {labels[-1]:%b %Y}"))
 
 
 TEMPLATE = """<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UK online retail | Monthly sales</title>
+<title>Online retail | Monthly sales</title>
 <style>
-body{font:16px/1.4 system-ui,sans-serif;color:#163448;background:#f1f5f6;margin:0;font-variant-numeric:tabular-nums}
-main{max-width:710px;margin:auto;background:white;padding:clamp(14px,4vw,40px)}
-header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-header{font-weight:650;border-bottom:1px solid #b8c9d1;padding-bottom:14px}
-select{font:inherit;background:white;color:#174460;padding:6px;border-radius:5px;border:1px solid #9eafb7}
-h1{font-size:clamp(30px,6vw,46px);letter-spacing:-1.5px;margin:18px 0 0}
-small{font-size:.47em;letter-spacing:0;color:#326577}
-h2{font-size:1.12em;margin:24px 0 8px}p,footer,.legend{color:#4b6270;margin:0}
-table{border-collapse:collapse;width:100%;font-size:.93em}td,th{text-align:right;border-bottom:1px solid #d9e3e6;padding:7px 0}
-th:first-child{text-align:left}tbody tr:last-child{background:#f1f6f8;font-weight:650}
-.strip{display:flex;flex:1;height:13px}i{background:#176582}i+i{background:#eda750}
-.row,.legend,footer{font-size:.86em}b{color:#176582}b+b{color:#b97813}
-.row{padding:3px 0}.row span{width:76px}.row span:last-child{text-align:right;width:90px}
-.focus{font-weight:bold;background:#eaf3f7}.legend{margin-bottom:10px}
-footer{border-top:1px solid #b8c9d1;margin-top:18px;padding-top:12px}a{color:#125878}
-@media(max-width:510px){body{font-size:14px}.row{gap:5px}.row span{width:62px}.row span:last-child{width:76px}}
-</style><main><header>UK online retail<select aria-label="Reporting month">OPTIONS</select></header>
+*{box-sizing:border-box}
+body{font:16px/1.4 Arial,sans-serif;color:#242f38;background:white;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:870px;margin:auto;padding:24px 30px 16px}
+header,.legend,.plot{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:25px;font-weight:500;margin:0;letter-spacing:-.45px}
+p{color:#58606a;margin:2px 0}
+label{color:#525964;font-size:14px;display:flex;gap:10px;align-items:center}
+select{font:16px Arial,sans-serif;background:white;color:#263747;padding:7px 10px;border:1px solid #aab3bc}
+.legend{justify-content:flex-start;gap:21px;margin:22px 0 18px;font-size:15px}
+i{display:inline-block;width:13px;height:13px;vertical-align:-1px;margin-right:7px}
+.repeat{background:#376b99}.new{background:#eaaa57}
+.plot{position:relative;margin:0 0 48px 68px;height:228px}
+.guide{position:absolute;width:100%;border-bottom:1px solid #dfe4e8}
+.guide span,.month{position:absolute;white-space:nowrap;font-size:14px;color:#485461}
+.guide span{right:calc(100% + 10px);transform:translateY(-50%)}
+button{position:relative;flex:1;height:100%;background:none;border:none;display:flex;flex-direction:column;
+ justify-content:flex-end;align-items:center;padding:0;cursor:pointer;opacity:1}
+button[disabled]{cursor:default}
+button span{width:68%}.month{width:auto;bottom:-25px}
+button[aria-pressed=true] .month{color:#114670;font-weight:700;border-bottom:2px solid #376b99}
+button:enabled:hover{background:#376b9910}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:right;border-bottom:1px solid #dce1e5;padding:8px 10px;font-weight:400}
+th:first-child{text-align:left}
+thead{color:#455468;background:#f1f4f6}
+tbody tr:last-child>*{border-top:1.5px solid #909ca5;font-weight:600}
+aside,footer{font-size:14px;color:#55616b;margin:13px 0 0}
+a{color:#335c7a}
+@media(max-width:650px){
+ main{padding:16px 10px}h1{font-size:20px}label{flex-direction:column;gap:3px;align-items:flex-start}
+ select{font-size:14px;padding:5px}body{font-size:13px}
+ .plot{margin-left:50px;height:180px;margin-bottom:38px}
+ .guide span,.month{font-size:11px}.guide span{right:calc(100% + 4px)}
+ .month{bottom:-20px}.prior{display:none}
+ td,th{padding:7px 2px}aside,footer,.legend{font-size:13px}
+}
+@media(max-width:370px){body{font-size:11.5px}.month{font-size:10px}h1{font-size:18px}}
+</style>
+<main>
+<header><div><h1>Monthly retail sales</h1><p>PERIOD · Gross sales in GBP</p></div>
+<label>Report month<select>OPTIONS</select></label></header>
+<div class="legend"><span><i class="repeat"></i>Returning</span><span><i class="new"></i>First seen</span></div>
+<div class="plot">GUIDES BARS</div>
 <div aria-live="polite">PANELS</div>
-<footer>First seen includes all sales in a buyer’s first recorded month. Returning buyers first appeared in an earlier month.
-December 2010 starts the file. Earlier purchases are unknown. Figures exclude refunds and unidentified customers.
-Values round independently to the nearest pound.<br>
-Aknur Kalilayeva · Adapted from D. Chen, <a href="https://doi.org/10.24432/C5BW33">UCI Online Retail</a>
-(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</footer></main>
+<aside>Change is relative to the previous month. First seen includes all purchases in a buyer’s first recorded month.</aside>
+<footer>D. Chen, <a href="https://doi.org/10.24432/C5BW33">UCI Online Retail</a>
+(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Excludes refunds and unidentified buyers. Values rounded to the nearest pound.</footer>
+</main>
 <script>
 const selector = document.querySelector('select');
+const columns = document.querySelectorAll('button');
 function update() {
   for (const panel of document.querySelectorAll('section')) panel.hidden = panel.id !== 'm' + selector.value;
+  for (const column of columns) column.setAttribute('aria-pressed',column.dataset.id === selector.value);
 }
+for (const column of columns) column.onclick = () => { selector.value = column.dataset.id; update(); };
 selector.addEventListener('change', update);
 update();
 </script></html>"""

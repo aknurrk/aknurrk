@@ -6,19 +6,24 @@ About 31.5% of customers returned within 60 days of their first observed purchas
 
 I looked at 541,909 transaction lines from a UK retailer and compared two ways to plan a retention campaign. The first uses purchase history to pick customers. The second uses the time since the first order to decide when to contact them.
 
-![Monthly retention by cohort, cumulative repeat purchases and predicted versus observed rates](figure.svg)
-
 ## Monthly sales dashboard
 
 November 2011 gross sales rose by £120,563 from October. Sales from returning buyers grew by £158,857 while sales from buyers first recorded that month fell by £38,294. I’d look at repeat purchasing and seasonal demand before crediting customer acquisition.
 
+<picture>
+  <source media="(max-width: 600px)" srcset="dashboard-mobile.png">
+  <img src="dashboard.png" alt="November 2011 retail dashboard. Returning buyers spent £158,857 more and first-seen buyers spent £38,294 less than in October.">
+</picture>
+
 [Download the dashboard](https://raw.githubusercontent.com/aknurrk/aknurrk/main/examples/retention/dashboard.html) · [SQL query](sales.sql) · [Python builder](dashboard.py) · [Checks](test_sales.py)
 
-Save the HTML file and open it in a browser. Choose a month to compare sales with the prior month. The dashboard runs offline. To rebuild it with Python 3.12, run `python examples/retention/dashboard.py` from the repository root. It uses the included [monthly aggregates](monthly.csv) and the standard library.
+Save the HTML file and open it in a browser. Select a bar or use the month menu to compare sales with the previous month. The preview shows November 2011 in the browser. The dashboard runs offline. To rebuild it with Python 3.12, run `python examples/retention/dashboard.py` from the repository root. It uses the included [monthly aggregates](monthly.csv) and the standard library.
 
 I used SQLite to group cohorts by calendar month and `LAG` to calculate monthly changes. Python checks for duplicate or missing cells and reconciles the change in each segment to the total in pence. First seen means a buyer’s earliest month in this extract. The data starts in December 2010 and excludes refunds and purchases without customer IDs.
 
 ## Reading the heatmap
+
+![Monthly repeat purchase rates by cohort. December 2010 starts with 885 buyers, of whom 37% return the next month.](figure.svg)
 
 Each row starts with the month a customer first appeared in the data. The number in parentheses is the size of that group. In December 2010, 885 customers made a purchase. Of those, 324 bought again in January and 286 in February. A customer can skip January and still count in February.
 
@@ -27,6 +32,8 @@ The denominator stays fixed. A blank cell means the retailer’s records end bef
 ## Timing a second purchase
 
 For 3,412 customers first observed from January onward, I measured days until their next purchase on a different date. I used a Kaplan-Meier estimate because customers who first appeared in November had much less follow-up time than those who appeared in January.
+
+![Estimated cumulative share of returning buyers and the pointwise 95% confidence band](repeat.svg)
 
 | Days since first purchase | Estimated share who returned | Pointwise 95% interval |
 |---|---:|---:|
@@ -47,6 +54,8 @@ The model only knew first-day spend, order count, units, unique products and whe
 | Training repeat rate | 0.500 | 0.343 | 0.2267 |
 | Logistic regression | 0.552 | 0.373 | 0.2253 |
 | Gradient boosting | 0.541 | 0.358 | 0.2259 |
+
+[Compare predicted and observed rates by score group](diagnostics.svg)
 
 The logistic model’s top fifth returned at a rate of 37.4%. The middle fifth returned at 41.2%. That weak ordering makes it hard to justify a discount campaign based on the score.
 

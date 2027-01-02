@@ -29,7 +29,7 @@ python -m product.experiment
 
 Each full analysis downloads its own data on the first run. [common.py](common.py) checks the SHA-256 digest of the archive before reading it. For offline use, put the original ZIP archive in the relevant project folder under the name `data.zip`. If a provider updates the archive, check the source version before changing the recorded digest.
 
-Each analysis writes `results.txt` and `figure.svg` inside its folder. Retail also writes `monthly.csv`. Seeds are fixed. The tests use small in-memory cases and the included CSV and work without internet access.
+Each analysis writes `results.txt`, `figure.svg` and `diagnostics.svg` inside its folder. Retail also writes `monthly.csv` and `repeat.svg`. Seeds are fixed. The tests use small in-memory cases and the included CSV and work without internet access.
 
 ## Data sources
 

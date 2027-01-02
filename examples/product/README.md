@@ -4,7 +4,9 @@
 
 I would keep the first gate at level 30 while checking the experiment logs. Players assigned to level 40 returned less often on day seven. The difference amounts to about 82 fewer returning players per 10,000 installs. The group sizes also raise a question about how players entered the experiment.
 
-![Day one and seven retention, confidence intervals, distribution of rounds and outlier sensitivity](figure.svg)
+![Retention at level 40 fell by 0.59 percentage points on day one and 0.82 points on day seven. Only the day seven interval excludes zero.](figure.svg)
+
+[See both groups’ retention rates, rounds played and outlier checks](diagnostics.svg)
 
 ## Why use two retention measures?
 

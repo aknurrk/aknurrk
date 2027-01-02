@@ -1,684 +1,198 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UK online retail | Monthly sales</title>
+<title>Online retail | Monthly sales</title>
 <style>
-body{font:16px/1.4 system-ui,sans-serif;color:#163448;background:#f1f5f6;margin:0;font-variant-numeric:tabular-nums}
-main{max-width:710px;margin:auto;background:white;padding:clamp(14px,4vw,40px)}
-header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-header{font-weight:650;border-bottom:1px solid #b8c9d1;padding-bottom:14px}
-select{font:inherit;background:white;color:#174460;padding:6px;border-radius:5px;border:1px solid #9eafb7}
-h1{font-size:clamp(30px,6vw,46px);letter-spacing:-1.5px;margin:18px 0 0}
-small{font-size:.47em;letter-spacing:0;color:#326577}
-h2{font-size:1.12em;margin:24px 0 8px}p,footer,.legend{color:#4b6270;margin:0}
-table{border-collapse:collapse;width:100%;font-size:.93em}td,th{text-align:right;border-bottom:1px solid #d9e3e6;padding:7px 0}
-th:first-child{text-align:left}tbody tr:last-child{background:#f1f6f8;font-weight:650}
-.strip{display:flex;flex:1;height:13px}i{background:#176582}i+i{background:#eda750}
-.row,.legend,footer{font-size:.86em}b{color:#176582}b+b{color:#b97813}
-.row{padding:3px 0}.row span{width:76px}.row span:last-child{text-align:right;width:90px}
-.focus{font-weight:bold;background:#eaf3f7}.legend{margin-bottom:10px}
-footer{border-top:1px solid #b8c9d1;margin-top:18px;padding-top:12px}a{color:#125878}
-@media(max-width:510px){body{font-size:14px}.row{gap:5px}.row span{width:62px}.row span:last-child{width:76px}}
-</style><main><header>UK online retail<select aria-label="Reporting month"><option value="1" >Jan 2011</option><option value="2" >Feb 2011</option><option value="3" >Mar 2011</option><option value="4" >Apr 2011</option><option value="5" >May 2011</option><option value="6" >Jun 2011</option><option value="7" >Jul 2011</option><option value="8" >Aug 2011</option><option value="9" >Sep 2011</option><option value="10" >Oct 2011</option><option value="11" selected>Nov 2011</option></select></header>
+*{box-sizing:border-box}
+body{font:16px/1.4 Arial,sans-serif;color:#242f38;background:white;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:870px;margin:auto;padding:24px 30px 16px}
+header,.legend,.plot{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:25px;font-weight:500;margin:0;letter-spacing:-.45px}
+p{color:#58606a;margin:2px 0}
+label{color:#525964;font-size:14px;display:flex;gap:10px;align-items:center}
+select{font:16px Arial,sans-serif;background:white;color:#263747;padding:7px 10px;border:1px solid #aab3bc}
+.legend{justify-content:flex-start;gap:21px;margin:22px 0 18px;font-size:15px}
+i{display:inline-block;width:13px;height:13px;vertical-align:-1px;margin-right:7px}
+.repeat{background:#376b99}.new{background:#eaaa57}
+.plot{position:relative;margin:0 0 48px 68px;height:228px}
+.guide{position:absolute;width:100%;border-bottom:1px solid #dfe4e8}
+.guide span,.month{position:absolute;white-space:nowrap;font-size:14px;color:#485461}
+.guide span{right:calc(100% + 10px);transform:translateY(-50%)}
+button{position:relative;flex:1;height:100%;background:none;border:none;display:flex;flex-direction:column;
+ justify-content:flex-end;align-items:center;padding:0;cursor:pointer;opacity:1}
+button[disabled]{cursor:default}
+button span{width:68%}.month{width:auto;bottom:-25px}
+button[aria-pressed=true] .month{color:#114670;font-weight:700;border-bottom:2px solid #376b99}
+button:enabled:hover{background:#376b9910}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:right;border-bottom:1px solid #dce1e5;padding:8px 10px;font-weight:400}
+th:first-child{text-align:left}
+thead{color:#455468;background:#f1f4f6}
+tbody tr:last-child>*{border-top:1.5px solid #909ca5;font-weight:600}
+aside,footer{font-size:14px;color:#55616b;margin:13px 0 0}
+a{color:#335c7a}
+@media(max-width:650px){
+ main{padding:16px 10px}h1{font-size:20px}label{flex-direction:column;gap:3px;align-items:flex-start}
+ select{font-size:14px;padding:5px}body{font-size:13px}
+ .plot{margin-left:50px;height:180px;margin-bottom:38px}
+ .guide span,.month{font-size:11px}.guide span{right:calc(100% + 4px)}
+ .month{bottom:-20px}.prior{display:none}
+ td,th{padding:7px 2px}aside,footer,.legend{font-size:13px}
+}
+@media(max-width:370px){body{font-size:11.5px}.month{font-size:10px}h1{font-size:18px}}
+</style>
+<main>
+<header><div><h1>Monthly retail sales</h1><p>Dec 2010 - Nov 2011 · Gross sales in GBP</p></div>
+<label>Report month<select><option value="1" >Jan 2011</option><option value="2" >Feb 2011</option><option value="3" >Mar 2011</option><option value="4" >Apr 2011</option><option value="5" >May 2011</option><option value="6" >Jun 2011</option><option value="7" >Jul 2011</option><option value="8" >Aug 2011</option><option value="9" >Sep 2011</option><option value="10" >Oct 2011</option><option value="11" selected>Nov 2011</option></select></label></header>
+<div class="legend"><span><i class="repeat"></i>Returning</span><span><i class="new"></i>First seen</span></div>
+<div class="plot"><div class="guide" style="bottom:0%"><span>£0</span></div><div class="guide" style="bottom:25%"><span>£300k</span></div><div class="guide" style="bottom:50%"><span>£600k</span></div><div class="guide" style="bottom:75%"><span>£900k</span></div><div class="guide" style="bottom:100%"><span>£1.2m</span></div> <button title="Dec 2010 · Returning £0 · First seen £570,423" aria-label="Dec 2010 · Returning £0 · First seen £570,423" data-id="0" disabled>
+          <span class="new" style="height:47.53523%"></span>
+          <span class="repeat" style="height:0.00000%"></span>
+          <span class="month">Dec</span></button><button title="Jan 2011 · Returning £275,734 · First seen £292,367" aria-label="Jan 2011 · Returning £275,734 · First seen £292,367" data-id="1" >
+          <span class="new" style="height:24.36390%"></span>
+          <span class="repeat" style="height:22.97787%"></span>
+          <span class="month">Jan</span></button><button title="Feb 2011 · Returning £288,384 · First seen £157,701" aria-label="Feb 2011 · Returning £288,384 · First seen £157,701" data-id="2" >
+          <span class="new" style="height:13.14172%"></span>
+          <span class="repeat" style="height:24.03203%"></span>
+          <span class="month">Feb</span></button><button title="Mar 2011 · Returning £394,462 · First seen £199,620" aria-label="Mar 2011 · Returning £394,462 · First seen £199,620" data-id="3" >
+          <span class="new" style="height:16.63497%"></span>
+          <span class="repeat" style="height:32.87184%"></span>
+          <span class="month">Mar</span></button><button title="Apr 2011 · Returning £346,565 · First seen £121,809" aria-label="Apr 2011 · Returning £346,565 · First seen £121,809" data-id="4" >
+          <span class="new" style="height:10.15075%"></span>
+          <span class="repeat" style="height:28.88044%"></span>
+          <span class="month">Apr</span></button><button title="May 2011 · Returning £553,616 · First seen £123,739" aria-label="May 2011 · Returning £553,616 · First seen £123,739" data-id="5" >
+          <span class="new" style="height:10.31161%"></span>
+          <span class="repeat" style="height:46.13465%"></span>
+          <span class="month">May</span></button><button title="Jun 2011 · Returning £524,631 · First seen £135,415" aria-label="Jun 2011 · Returning £524,631 · First seen £135,415" data-id="6" >
+          <span class="new" style="height:11.28457%"></span>
+          <span class="repeat" style="height:43.71927%"></span>
+          <span class="month">Jun</span></button><button title="Jul 2011 · Returning £525,102 · First seen £73,860" aria-label="Jul 2011 · Returning £525,102 · First seen £73,860" data-id="7" >
+          <span class="new" style="height:6.15503%"></span>
+          <span class="repeat" style="height:43.75854%"></span>
+          <span class="month">Jul</span></button><button title="Aug 2011 · Returning £564,450 · First seen £79,601" aria-label="Aug 2011 · Returning £564,450 · First seen £79,601" data-id="8" >
+          <span class="new" style="height:6.63343%"></span>
+          <span class="repeat" style="height:47.03749%"></span>
+          <span class="month">Aug</span></button><button title="Sep 2011 · Returning £795,956 · First seen £154,734" aria-label="Sep 2011 · Returning £795,956 · First seen £154,734" data-id="9" >
+          <span class="new" style="height:12.89451%"></span>
+          <span class="repeat" style="height:66.32968%"></span>
+          <span class="month">Sep</span></button><button title="Oct 2011 · Returning £862,217 · First seen £173,425" aria-label="Oct 2011 · Returning £862,217 · First seen £173,425" data-id="10" >
+          <span class="new" style="height:14.45210%"></span>
+          <span class="repeat" style="height:71.85144%"></span>
+          <span class="month">Oct</span></button><button title="Nov 2011 · Returning £1,021,074 · First seen £135,131" aria-label="Nov 2011 · Returning £1,021,074 · First seen £135,131" data-id="11" >
+          <span class="new" style="height:11.26094%"></span>
+          <span class="repeat" style="height:85.08952%"></span>
+          <span class="month">Nov</span></button></div>
 <div aria-live="polite"><section id="m1" hidden>
-        <h1>£568,101 <small>-0.4%</small></h1>
-        <p>Gross sales in Jan 2011 · −£2,321 vs Dec 2010</p>
-        <h2>Where did the change come from?</h2>
-        <table><thead><tr><th>Group</th><th>Buyers</th><th>Sales</th><th>Change</th></tr></thead>
-        <tbody><tr><th>Returning</th><td>324</td>
-            <td>£275,734</td><td>+£275,734</td></tr><tr><th>First seen</th><td>417</td>
-            <td>£292,367</td><td>−£278,056</td></tr><tr><th>All buyers</th><td>741</td>
-            <td>£568,101</td><td>−£2,321</td></tr></tbody></table>
-        <h2>Gross sales by month</h2>
-        <div class="legend"><b>●</b> Returning &nbsp; <b>●</b> First seen</div>
-        <div class="row ">
-            <span>Dec 2010</span><div class="strip">
-            <i style="width:0.000%"></i>
-            <i style="width:49.336%"></i></div>
-            <span>£570,423</span></div><div class="row focus">
-            <span>Jan 2011</span><div class="strip">
-            <i style="width:23.848%"></i>
-            <i style="width:25.287%"></i></div>
-            <span>£568,101</span></div><div class="row ">
-            <span>Feb 2011</span><div class="strip">
-            <i style="width:24.942%"></i>
-            <i style="width:13.639%"></i></div>
-            <span>£446,085</span></div><div class="row ">
-            <span>Mar 2011</span><div class="strip">
-            <i style="width:34.117%"></i>
-            <i style="width:17.265%"></i></div>
-            <span>£594,082</span></div><div class="row ">
-            <span>Apr 2011</span><div class="strip">
-            <i style="width:29.974%"></i>
-            <i style="width:10.535%"></i></div>
-            <span>£468,374</span></div><div class="row ">
-            <span>May 2011</span><div class="strip">
-            <i style="width:47.882%"></i>
-            <i style="width:10.702%"></i></div>
-            <span>£677,355</span></div><div class="row ">
-            <span>Jun 2011</span><div class="strip">
-            <i style="width:45.375%"></i>
-            <i style="width:11.712%"></i></div>
-            <span>£660,046</span></div><div class="row ">
-            <span>Jul 2011</span><div class="strip">
-            <i style="width:45.416%"></i>
-            <i style="width:6.388%"></i></div>
-            <span>£598,963</span></div><div class="row ">
-            <span>Aug 2011</span><div class="strip">
-            <i style="width:48.819%"></i>
-            <i style="width:6.885%"></i></div>
-            <span>£644,051</span></div><div class="row ">
-            <span>Sep 2011</span><div class="strip">
-            <i style="width:68.842%"></i>
-            <i style="width:13.383%"></i></div>
-            <span>£950,690</span></div><div class="row ">
-            <span>Oct 2011</span><div class="strip">
-            <i style="width:74.573%"></i>
-            <i style="width:15.000%"></i></div>
-            <span>£1,035,642</span></div><div class="row ">
-            <span>Nov 2011</span><div class="strip">
-            <i style="width:88.313%"></i>
-            <i style="width:11.687%"></i></div>
-            <span>£1,156,206</span></div></section><section id="m2" hidden>
-        <h1>£446,085 <small>-21.5%</small></h1>
-        <p>Gross sales in Feb 2011 · −£122,016 vs Jan 2011</p>
-        <h2>Where did the change come from?</h2>
-        <table><thead><tr><th>Group</th><th>Buyers</th><th>Sales</th><th>Change</th></tr></thead>
-        <tbody><tr><th>Returning</th><td>378</td>
-            <td>£288,384</td><td>+£12,650</td></tr><tr><th>First seen</th><td>380</td>
-            <td>£157,701</td><td>−£134,666</td></tr><tr><th>All buyers</th><td>758</td>
-            <td>£446,085</td><td>−£122,016</td></tr></tbody></table>
-        <h2>Gross sales by month</h2>
-        <div class="legend"><b>●</b> Returning &nbsp; <b>●</b> First seen</div>
-        <div class="row ">
-            <span>Dec 2010</span><div class="strip">
-            <i style="width:0.000%"></i>
-            <i style="width:49.336%"></i></div>
-            <span>£570,423</span></div><div class="row ">
-            <span>Jan 2011</span><div class="strip">
-            <i style="width:23.848%"></i>
-            <i style="width:25.287%"></i></div>
-            <span>£568,101</span></div><div class="row focus">
-            <span>Feb 2011</span><div class="strip">
-            <i style="width:24.942%"></i>
-            <i style="width:13.639%"></i></div>
-            <span>£446,085</span></div><div class="row ">
-            <span>Mar 2011</span><div class="strip">
-            <i style="width:34.117%"></i>
-            <i style="width:17.265%"></i></div>
-            <span>£594,082</span></div><div class="row ">
-            <span>Apr 2011</span><div class="strip">
-            <i style="width:29.974%"></i>
-            <i style="width:10.535%"></i></div>
-            <span>£468,374</span></div><div class="row ">
-            <span>May 2011</span><div class="strip">
-            <i style="width:47.882%"></i>
-            <i style="width:10.702%"></i></div>
-            <span>£677,355</span></div><div class="row ">
-            <span>Jun 2011</span><div class="strip">
-            <i style="width:45.375%"></i>
-            <i style="width:11.712%"></i></div>
-            <span>£660,046</span></div><div class="row ">
-            <span>Jul 2011</span><div class="strip">
-            <i style="width:45.416%"></i>
-            <i style="width:6.388%"></i></div>
-            <span>£598,963</span></div><div class="row ">
-            <span>Aug 2011</span><div class="strip">
-            <i style="width:48.819%"></i>
-            <i style="width:6.885%"></i></div>
-            <span>£644,051</span></div><div class="row ">
-            <span>Sep 2011</span><div class="strip">
-            <i style="width:68.842%"></i>
-            <i style="width:13.383%"></i></div>
-            <span>£950,690</span></div><div class="row ">
-            <span>Oct 2011</span><div class="strip">
-            <i style="width:74.573%"></i>
-            <i style="width:15.000%"></i></div>
-            <span>£1,035,642</span></div><div class="row ">
-            <span>Nov 2011</span><div class="strip">
-            <i style="width:88.313%"></i>
-            <i style="width:11.687%"></i></div>
-            <span>£1,156,206</span></div></section><section id="m3" hidden>
-        <h1>£594,082 <small>+33.2%</small></h1>
-        <p>Gross sales in Mar 2011 · +£147,997 vs Feb 2011</p>
-        <h2>Where did the change come from?</h2>
-        <table><thead><tr><th>Group</th><th>Buyers</th><th>Sales</th><th>Change</th></tr></thead>
-        <tbody><tr><th>Returning</th><td>522</td>
-            <td>£394,462</td><td>+£106,078</td></tr><tr><th>First seen</th><td>452</td>
-            <td>£199,620</td><td>+£41,919</td></tr><tr><th>All buyers</th><td>974</td>
-            <td>£594,082</td><td>+£147,997</td></tr></tbody></table>
-        <h2>Gross sales by month</h2>
-        <div class="legend"><b>●</b> Returning &nbsp; <b>●</b> First seen</div>
-        <div class="row ">
-            <span>Dec 2010</span><div class="strip">
-            <i style="width:0.000%"></i>
-            <i style="width:49.336%"></i></div>
-            <span>£570,423</span></div><div class="row ">
-            <span>Jan 2011</span><div class="strip">
-            <i style="width:23.848%"></i>
-            <i style="width:25.287%"></i></div>
-            <span>£568,101</span></div><div class="row ">
-            <span>Feb 2011</span><div class="strip">
-            <i style="width:24.942%"></i>
-            <i style="width:13.639%"></i></div>
-            <span>£446,085</span></div><div class="row focus">
-            <span>Mar 2011</span><div class="strip">
-            <i style="width:34.117%"></i>
-            <i style="width:17.265%"></i></div>
-            <span>£594,082</span></div><div class="row ">
-            <span>Apr 2011</span><div class="strip">
-            <i style="width:29.974%"></i>
-            <i style="width:10.535%"></i></div>
-            <span>£468,374</span></div><div class="row ">
-            <span>May 2011</span><div class="strip">
-            <i style="width:47.882%"></i>
-            <i style="width:10.702%"></i></div>
-            <span>£677,355</span></div><div class="row ">
-            <span>Jun 2011</span><div class="strip">
-            <i style="width:45.375%"></i>
-            <i style="width:11.712%"></i></div>
-            <span>£660,046</span></div><div class="row ">
-            <span>Jul 2011</span><div class="strip">
-            <i style="width:45.416%"></i>
-            <i style="width:6.388%"></i></div>
-            <span>£598,963</span></div><div class="row ">
-            <span>Aug 2011</span><div class="strip">
-            <i style="width:48.819%"></i>
-            <i style="width:6.885%"></i></div>
-            <span>£644,051</span></div><div class="row ">
-            <span>Sep 2011</span><div class="strip">
-            <i style="width:68.842%"></i>
-            <i style="width:13.383%"></i></div>
-            <span>£950,690</span></div><div class="row ">
-            <span>Oct 2011</span><div class="strip">
-            <i style="width:74.573%"></i>
-            <i style="width:15.000%"></i></div>
-            <span>£1,035,642</span></div><div class="row ">
-            <span>Nov 2011</span><div class="strip">
-            <i style="width:88.313%"></i>
-            <i style="width:11.687%"></i></div>
-            <span>£1,156,206</span></div></section><section id="m4" hidden>
-        <h1>£468,374 <small>-21.2%</small></h1>
-        <p>Gross sales in Apr 2011 · −£125,707 vs Mar 2011</p>
-        <h2>Where did the change come from?</h2>
-        <table><thead><tr><th>Group</th><th>Buyers</th><th>Sales</th><th>Change</th></tr></thead>
-        <tbody><tr><th>Returning</th><td>556</td>
-            <td>£346,565</td><td>−£47,897</td></tr><tr><th>First seen</th><td>300</td>
-            <td>£121,809</td><td>−£77,811</td></tr><tr><th>All buyers</th><td>856</td>
-            <td>£468,374</td><td>−£125,707</td></tr></tbody></table>
-        <h2>Gross sales by month</h2>
-        <div class="legend"><b>●</b> Returning &nbsp; <b>●</b> First seen</div>
-        <div class="row ">
-            <span>Dec 2010</span><div class="strip">
-            <i style="width:0.000%"></i>
-            <i style="width:49.336%"></i></div>
-            <span>£570,423</span></div><div class="row ">
-            <span>Jan 2011</span><div class="strip">
-            <i style="width:23.848%"></i>
-            <i style="width:25.287%"></i></div>
-            <span>£568,101</span></div><div class="row ">
-            <span>Feb 2011</span><div class="strip">
-            <i style="width:24.942%"></i>
-            <i style="width:13.639%"></i></div>
-            <span>£446,085</span></div><div class="row ">
-            <span>Mar 2011</span><div class="strip">
-            <i style="width:34.117%"></i>
-            <i style="width:17.265%"></i></div>
-            <span>£594,082</span></div><div class="row focus">
-            <span>Apr 2011</span><div class="strip">
-            <i style="width:29.974%"></i>
-            <i style="width:10.535%"></i></div>
-            <span>£468,374</span></div><div class="row ">
-            <span>May 2011</span><div class="strip">
-            <i style="width:47.882%"></i>
-            <i style="width:10.702%"></i></div>
-            <span>£677,355</span></div><div class="row ">
-            <span>Jun 2011</span><div class="strip">
-            <i style="width:45.375%"></i>
-            <i style="width:11.712%"></i></div>
-            <span>£660,046</span></div><div class="row ">
-            <span>Jul 2011</span><div class="strip">
-            <i style="width:45.416%"></i>
-            <i style="width:6.388%"></i></div>
-            <span>£598,963</span></div><div class="row ">
-            <span>Aug 2011</span><div class="strip">
-            <i style="width:48.819%"></i>
-            <i style="width:6.885%"></i></div>
-            <span>£644,051</span></div><div class="row ">
-            <span>Sep 2011</span><div class="strip">
-            <i style="width:68.842%"></i>
-            <i style="width:13.383%"></i></div>
-            <span>£950,690</span></div><div class="row ">
-            <span>Oct 2011</span><div class="strip">
-            <i style="width:74.573%"></i>
-            <i style="width:15.000%"></i></div>
-            <span>£1,035,642</span></div><div class="row ">
-            <span>Nov 2011</span><div class="strip">
-            <i style="width:88.313%"></i>
-            <i style="width:11.687%"></i></div>
-            <span>£1,156,206</span></div></section><section id="m5" hidden>
-        <h1>£677,355 <small>+44.6%</small></h1>
-        <p>Gross sales in May 2011 · +£208,981 vs Apr 2011</p>
-        <h2>Where did the change come from?</h2>
-        <table><thead><tr><th>Group</th><th>Buyers</th><th>Sales</th><th>Change</th></tr></thead>
-        <tbody><tr><th>Returning</th><td>772</td>
-            <td>£553,616</td><td>+£207,051</td></tr><tr><th>First seen</th><td>284</td>
-            <td>£123,739</td><td>+£1,930</td></tr><tr><th>All buyers</th><td>1,056</td>
-            <td>£677,355</td><td>+£208,981</td></tr></tbody></table>
-        <h2>Gross sales by month</h2>
-        <div class="legend"><b>●</b> Returning &nbsp; <b>●</b> First seen</div>
-        <div class="row ">
-            <span>Dec 2010</span><div class="strip">
-            <i style="width:0.000%"></i>
-            <i style="width:49.336%"></i></div>
-            <span>£570,423</span></div><div class="row ">
-            <span>Jan 2011</span><div class="strip">
-            <i style="width:23.848%"></i>
-            <i style="width:25.287%"></i></div>
-            <span>£568,101</span></div><div class="row ">
-            <span>Feb 2011</span><div class="strip">
-            <i style="width:24.942%"></i>
-            <i style="width:13.639%"></i></div>
-            <span>£446,085</span></div><div class="row ">
-            <span>Mar 2011</span><div class="strip">
-            <i style="width:34.117%"></i>
-            <i style="width:17.265%"></i></div>
-            <span>£594,082</span></div><div class="row ">
-            <span>Apr 2011</span><div class="strip">
-            <i style="width:29.974%"></i>
-            <i style="width:10.535%"></i></div>
-            <span>£468,374</span></div><div class="row focus">
-            <span>May 2011</span><div class="strip">
-            <i style="width:47.882%"></i>
-            <i style="width:10.702%"></i></div>
-            <span>£677,355</span></div><div class="row ">
-            <span>Jun 2011</span><div class="strip">
-            <i style="width:45.375%"></i>
-            <i style="width:11.712%"></i></div>
-            <span>£660,046</span></div><div class="row ">
-            <span>Jul 2011</span><div class="strip">
-            <i style="width:45.416%"></i>
-            <i style="width:6.388%"></i></div>
-            <span>£598,963</span></div><div class="row ">
-            <span>Aug 2011</span><div class="strip">
-            <i style="width:48.819%"></i>
-            <i style="width:6.885%"></i></div>
-            <span>£644,051</span></div><div class="row ">
-            <span>Sep 2011</span><div class="strip">
-            <i style="width:68.842%"></i>
-            <i style="width:13.383%"></i></div>
-            <span>£950,690</span></div><div class="row ">
-            <span>Oct 2011</span><div class="strip">
-            <i style="width:74.573%"></i>
-            <i style="width:15.000%"></i></div>
-            <span>£1,035,642</span></div><div class="row ">
-            <span>Nov 2011</span><div class="strip">
-            <i style="width:88.313%"></i>
-            <i style="width:11.687%"></i></div>
-            <span>£1,156,206</span></div></section><section id="m6" hidden>
-        <h1>£660,046 <small>-2.6%</small></h1>
-        <p>Gross sales in Jun 2011 · −£17,309 vs May 2011</p>
-        <h2>Where did the change come from?</h2>
-        <table><thead><tr><th>Group</th><th>Buyers</th><th>Sales</th><th>Change</th></tr></thead>
-        <tbody><tr><th>Returning</th><td>749</td>
-            <td>£524,631</td><td>−£28,985</td></tr><tr><th>First seen</th><td>242</td>
-            <td>£135,415</td><td>+£11,676</td></tr><tr><th>All buyers</th><td>991</td>
-            <td>£660,046</td><td>−£17,309</td></tr></tbody></table>
-        <h2>Gross sales by month</h2>
-        <div class="legend"><b>●</b> Returning &nbsp; <b>●</b> First seen</div>
-        <div class="row ">
-            <span>Dec 2010</span><div class="strip">
-            <i style="width:0.000%"></i>
-            <i style="width:49.336%"></i></div>
-            <span>£570,423</span></div><div class="row ">
-            <span>Jan 2011</span><div class="strip">
-            <i style="width:23.848%"></i>
-            <i style="width:25.287%"></i></div>
-            <span>£568,101</span></div><div class="row ">
-            <span>Feb 2011</span><div class="strip">
-            <i style="width:24.942%"></i>
-            <i style="width:13.639%"></i></div>
-            <span>£446,085</span></div><div class="row ">
-            <span>Mar 2011</span><div class="strip">
-            <i style="width:34.117%"></i>
-            <i style="width:17.265%"></i></div>
-            <span>£594,082</span></div><div class="row ">
-            <span>Apr 2011</span><div class="strip">
-            <i style="width:29.974%"></i>
-            <i style="width:10.535%"></i></div>
-            <span>£468,374</span></div><div class="row ">
-            <span>May 2011</span><div class="strip">
-            <i style="width:47.882%"></i>
-            <i style="width:10.702%"></i></div>
-            <span>£677,355</span></div><div class="row focus">
-            <span>Jun 2011</span><div class="strip">
-            <i style="width:45.375%"></i>
-            <i style="width:11.712%"></i></div>
-            <span>£660,046</span></div><div class="row ">
-            <span>Jul 2011</span><div class="strip">
-            <i style="width:45.416%"></i>
-            <i style="width:6.388%"></i></div>
-            <span>£598,963</span></div><div class="row ">
-            <span>Aug 2011</span><div class="strip">
-            <i style="width:48.819%"></i>
-            <i style="width:6.885%"></i></div>
-            <span>£644,051</span></div><div class="row ">
-            <span>Sep 2011</span><div class="strip">
-            <i style="width:68.842%"></i>
-            <i style="width:13.383%"></i></div>
-            <span>£950,690</span></div><div class="row ">
-            <span>Oct 2011</span><div class="strip">
-            <i style="width:74.573%"></i>
-            <i style="width:15.000%"></i></div>
-            <span>£1,035,642</span></div><div class="row ">
-            <span>Nov 2011</span><div class="strip">
-            <i style="width:88.313%"></i>
-            <i style="width:11.687%"></i></div>
-            <span>£1,156,206</span></div></section><section id="m7" hidden>
-        <h1>£598,963 <small>-9.3%</small></h1>
-        <p>Gross sales in Jul 2011 · −£61,083 vs Jun 2011</p>
-        <h2>Where did the change come from?</h2>
-        <table><thead><tr><th>Group</th><th>Buyers</th><th>Sales</th><th>Change</th></tr></thead>
-        <tbody><tr><th>Returning</th><td>761</td>
-            <td>£525,102</td><td>+£471</td></tr><tr><th>First seen</th><td>188</td>
-            <td>£73,860</td><td>−£61,554</td></tr><tr><th>All buyers</th><td>949</td>
-            <td>£598,963</td><td>−£61,083</td></tr></tbody></table>
-        <h2>Gross sales by month</h2>
-        <div class="legend"><b>●</b> Returning &nbsp; <b>●</b> First seen</div>
-        <div class="row ">
-            <span>Dec 2010</span><div class="strip">
-            <i style="width:0.000%"></i>
-            <i style="width:49.336%"></i></div>
-            <span>£570,423</span></div><div class="row ">
-            <span>Jan 2011</span><div class="strip">
-            <i style="width:23.848%"></i>
-            <i style="width:25.287%"></i></div>
-            <span>£568,101</span></div><div class="row ">
-            <span>Feb 2011</span><div class="strip">
-            <i style="width:24.942%"></i>
-            <i style="width:13.639%"></i></div>
-            <span>£446,085</span></div><div class="row ">
-            <span>Mar 2011</span><div class="strip">
-            <i style="width:34.117%"></i>
-            <i style="width:17.265%"></i></div>
-            <span>£594,082</span></div><div class="row ">
-            <span>Apr 2011</span><div class="strip">
-            <i style="width:29.974%"></i>
-            <i style="width:10.535%"></i></div>
-            <span>£468,374</span></div><div class="row ">
-            <span>May 2011</span><div class="strip">
-            <i style="width:47.882%"></i>
-            <i style="width:10.702%"></i></div>
-            <span>£677,355</span></div><div class="row ">
-            <span>Jun 2011</span><div class="strip">
-            <i style="width:45.375%"></i>
-            <i style="width:11.712%"></i></div>
-            <span>£660,046</span></div><div class="row focus">
-            <span>Jul 2011</span><div class="strip">
-            <i style="width:45.416%"></i>
-            <i style="width:6.388%"></i></div>
-            <span>£598,963</span></div><div class="row ">
-            <span>Aug 2011</span><div class="strip">
-            <i style="width:48.819%"></i>
-            <i style="width:6.885%"></i></div>
-            <span>£644,051</span></div><div class="row ">
-            <span>Sep 2011</span><div class="strip">
-            <i style="width:68.842%"></i>
-            <i style="width:13.383%"></i></div>
-            <span>£950,690</span></div><div class="row ">
-            <span>Oct 2011</span><div class="strip">
-            <i style="width:74.573%"></i>
-            <i style="width:15.000%"></i></div>
-            <span>£1,035,642</span></div><div class="row ">
-            <span>Nov 2011</span><div class="strip">
-            <i style="width:88.313%"></i>
-            <i style="width:11.687%"></i></div>
-            <span>£1,156,206</span></div></section><section id="m8" hidden>
-        <h1>£644,051 <small>+7.5%</small></h1>
-        <p>Gross sales in Aug 2011 · +£45,088 vs Jul 2011</p>
-        <h2>Where did the change come from?</h2>
-        <table><thead><tr><th>Group</th><th>Buyers</th><th>Sales</th><th>Change</th></tr></thead>
-        <tbody><tr><th>Returning</th><td>766</td>
-            <td>£564,450</td><td>+£39,347</td></tr><tr><th>First seen</th><td>169</td>
-            <td>£79,601</td><td>+£5,741</td></tr><tr><th>All buyers</th><td>935</td>
-            <td>£644,051</td><td>+£45,088</td></tr></tbody></table>
-        <h2>Gross sales by month</h2>
-        <div class="legend"><b>●</b> Returning &nbsp; <b>●</b> First seen</div>
-        <div class="row ">
-            <span>Dec 2010</span><div class="strip">
-            <i style="width:0.000%"></i>
-            <i style="width:49.336%"></i></div>
-            <span>£570,423</span></div><div class="row ">
-            <span>Jan 2011</span><div class="strip">
-            <i style="width:23.848%"></i>
-            <i style="width:25.287%"></i></div>
-            <span>£568,101</span></div><div class="row ">
-            <span>Feb 2011</span><div class="strip">
-            <i style="width:24.942%"></i>
-            <i style="width:13.639%"></i></div>
-            <span>£446,085</span></div><div class="row ">
-            <span>Mar 2011</span><div class="strip">
-            <i style="width:34.117%"></i>
-            <i style="width:17.265%"></i></div>
-            <span>£594,082</span></div><div class="row ">
-            <span>Apr 2011</span><div class="strip">
-            <i style="width:29.974%"></i>
-            <i style="width:10.535%"></i></div>
-            <span>£468,374</span></div><div class="row ">
-            <span>May 2011</span><div class="strip">
-            <i style="width:47.882%"></i>
-            <i style="width:10.702%"></i></div>
-            <span>£677,355</span></div><div class="row ">
-            <span>Jun 2011</span><div class="strip">
-            <i style="width:45.375%"></i>
-            <i style="width:11.712%"></i></div>
-            <span>£660,046</span></div><div class="row ">
-            <span>Jul 2011</span><div class="strip">
-            <i style="width:45.416%"></i>
-            <i style="width:6.388%"></i></div>
-            <span>£598,963</span></div><div class="row focus">
-            <span>Aug 2011</span><div class="strip">
-            <i style="width:48.819%"></i>
-            <i style="width:6.885%"></i></div>
-            <span>£644,051</span></div><div class="row ">
-            <span>Sep 2011</span><div class="strip">
-            <i style="width:68.842%"></i>
-            <i style="width:13.383%"></i></div>
-            <span>£950,690</span></div><div class="row ">
-            <span>Oct 2011</span><div class="strip">
-            <i style="width:74.573%"></i>
-            <i style="width:15.000%"></i></div>
-            <span>£1,035,642</span></div><div class="row ">
-            <span>Nov 2011</span><div class="strip">
-            <i style="width:88.313%"></i>
-            <i style="width:11.687%"></i></div>
-            <span>£1,156,206</span></div></section><section id="m9" hidden>
-        <h1>£950,690 <small>+47.6%</small></h1>
-        <p>Gross sales in Sep 2011 · +£306,639 vs Aug 2011</p>
-        <h2>Where did the change come from?</h2>
-        <table><thead><tr><th>Group</th><th>Buyers</th><th>Sales</th><th>Change</th></tr></thead>
-        <tbody><tr><th>Returning</th><td>967</td>
-            <td>£795,956</td><td>+£231,506</td></tr><tr><th>First seen</th><td>299</td>
-            <td>£154,734</td><td>+£75,133</td></tr><tr><th>All buyers</th><td>1,266</td>
-            <td>£950,690</td><td>+£306,639</td></tr></tbody></table>
-        <h2>Gross sales by month</h2>
-        <div class="legend"><b>●</b> Returning &nbsp; <b>●</b> First seen</div>
-        <div class="row ">
-            <span>Dec 2010</span><div class="strip">
-            <i style="width:0.000%"></i>
-            <i style="width:49.336%"></i></div>
-            <span>£570,423</span></div><div class="row ">
-            <span>Jan 2011</span><div class="strip">
-            <i style="width:23.848%"></i>
-            <i style="width:25.287%"></i></div>
-            <span>£568,101</span></div><div class="row ">
-            <span>Feb 2011</span><div class="strip">
-            <i style="width:24.942%"></i>
-            <i style="width:13.639%"></i></div>
-            <span>£446,085</span></div><div class="row ">
-            <span>Mar 2011</span><div class="strip">
-            <i style="width:34.117%"></i>
-            <i style="width:17.265%"></i></div>
-            <span>£594,082</span></div><div class="row ">
-            <span>Apr 2011</span><div class="strip">
-            <i style="width:29.974%"></i>
-            <i style="width:10.535%"></i></div>
-            <span>£468,374</span></div><div class="row ">
-            <span>May 2011</span><div class="strip">
-            <i style="width:47.882%"></i>
-            <i style="width:10.702%"></i></div>
-            <span>£677,355</span></div><div class="row ">
-            <span>Jun 2011</span><div class="strip">
-            <i style="width:45.375%"></i>
-            <i style="width:11.712%"></i></div>
-            <span>£660,046</span></div><div class="row ">
-            <span>Jul 2011</span><div class="strip">
-            <i style="width:45.416%"></i>
-            <i style="width:6.388%"></i></div>
-            <span>£598,963</span></div><div class="row ">
-            <span>Aug 2011</span><div class="strip">
-            <i style="width:48.819%"></i>
-            <i style="width:6.885%"></i></div>
-            <span>£644,051</span></div><div class="row focus">
-            <span>Sep 2011</span><div class="strip">
-            <i style="width:68.842%"></i>
-            <i style="width:13.383%"></i></div>
-            <span>£950,690</span></div><div class="row ">
-            <span>Oct 2011</span><div class="strip">
-            <i style="width:74.573%"></i>
-            <i style="width:15.000%"></i></div>
-            <span>£1,035,642</span></div><div class="row ">
-            <span>Nov 2011</span><div class="strip">
-            <i style="width:88.313%"></i>
-            <i style="width:11.687%"></i></div>
-            <span>£1,156,206</span></div></section><section id="m10" hidden>
-        <h1>£1,035,642 <small>+8.9%</small></h1>
-        <p>Gross sales in Oct 2011 · +£84,952 vs Sep 2011</p>
-        <h2>Where did the change come from?</h2>
-        <table><thead><tr><th>Group</th><th>Buyers</th><th>Sales</th><th>Change</th></tr></thead>
-        <tbody><tr><th>Returning</th><td>1,006</td>
-            <td>£862,217</td><td>+£66,261</td></tr><tr><th>First seen</th><td>358</td>
-            <td>£173,425</td><td>+£18,691</td></tr><tr><th>All buyers</th><td>1,364</td>
-            <td>£1,035,642</td><td>+£84,952</td></tr></tbody></table>
-        <h2>Gross sales by month</h2>
-        <div class="legend"><b>●</b> Returning &nbsp; <b>●</b> First seen</div>
-        <div class="row ">
-            <span>Dec 2010</span><div class="strip">
-            <i style="width:0.000%"></i>
-            <i style="width:49.336%"></i></div>
-            <span>£570,423</span></div><div class="row ">
-            <span>Jan 2011</span><div class="strip">
-            <i style="width:23.848%"></i>
-            <i style="width:25.287%"></i></div>
-            <span>£568,101</span></div><div class="row ">
-            <span>Feb 2011</span><div class="strip">
-            <i style="width:24.942%"></i>
-            <i style="width:13.639%"></i></div>
-            <span>£446,085</span></div><div class="row ">
-            <span>Mar 2011</span><div class="strip">
-            <i style="width:34.117%"></i>
-            <i style="width:17.265%"></i></div>
-            <span>£594,082</span></div><div class="row ">
-            <span>Apr 2011</span><div class="strip">
-            <i style="width:29.974%"></i>
-            <i style="width:10.535%"></i></div>
-            <span>£468,374</span></div><div class="row ">
-            <span>May 2011</span><div class="strip">
-            <i style="width:47.882%"></i>
-            <i style="width:10.702%"></i></div>
-            <span>£677,355</span></div><div class="row ">
-            <span>Jun 2011</span><div class="strip">
-            <i style="width:45.375%"></i>
-            <i style="width:11.712%"></i></div>
-            <span>£660,046</span></div><div class="row ">
-            <span>Jul 2011</span><div class="strip">
-            <i style="width:45.416%"></i>
-            <i style="width:6.388%"></i></div>
-            <span>£598,963</span></div><div class="row ">
-            <span>Aug 2011</span><div class="strip">
-            <i style="width:48.819%"></i>
-            <i style="width:6.885%"></i></div>
-            <span>£644,051</span></div><div class="row ">
-            <span>Sep 2011</span><div class="strip">
-            <i style="width:68.842%"></i>
-            <i style="width:13.383%"></i></div>
-            <span>£950,690</span></div><div class="row focus">
-            <span>Oct 2011</span><div class="strip">
-            <i style="width:74.573%"></i>
-            <i style="width:15.000%"></i></div>
-            <span>£1,035,642</span></div><div class="row ">
-            <span>Nov 2011</span><div class="strip">
-            <i style="width:88.313%"></i>
-            <i style="width:11.687%"></i></div>
-            <span>£1,156,206</span></div></section><section id="m11" >
-        <h1>£1,156,206 <small>+11.6%</small></h1>
-        <p>Gross sales in Nov 2011 · +£120,563 vs Oct 2011</p>
-        <h2>Where did the change come from?</h2>
-        <table><thead><tr><th>Group</th><th>Buyers</th><th>Sales</th><th>Change</th></tr></thead>
-        <tbody><tr><th>Returning</th><td>1,341</td>
-            <td>£1,021,074</td><td>+£158,857</td></tr><tr><th>First seen</th><td>323</td>
-            <td>£135,131</td><td>−£38,294</td></tr><tr><th>All buyers</th><td>1,664</td>
-            <td>£1,156,206</td><td>+£120,563</td></tr></tbody></table>
-        <h2>Gross sales by month</h2>
-        <div class="legend"><b>●</b> Returning &nbsp; <b>●</b> First seen</div>
-        <div class="row ">
-            <span>Dec 2010</span><div class="strip">
-            <i style="width:0.000%"></i>
-            <i style="width:49.336%"></i></div>
-            <span>£570,423</span></div><div class="row ">
-            <span>Jan 2011</span><div class="strip">
-            <i style="width:23.848%"></i>
-            <i style="width:25.287%"></i></div>
-            <span>£568,101</span></div><div class="row ">
-            <span>Feb 2011</span><div class="strip">
-            <i style="width:24.942%"></i>
-            <i style="width:13.639%"></i></div>
-            <span>£446,085</span></div><div class="row ">
-            <span>Mar 2011</span><div class="strip">
-            <i style="width:34.117%"></i>
-            <i style="width:17.265%"></i></div>
-            <span>£594,082</span></div><div class="row ">
-            <span>Apr 2011</span><div class="strip">
-            <i style="width:29.974%"></i>
-            <i style="width:10.535%"></i></div>
-            <span>£468,374</span></div><div class="row ">
-            <span>May 2011</span><div class="strip">
-            <i style="width:47.882%"></i>
-            <i style="width:10.702%"></i></div>
-            <span>£677,355</span></div><div class="row ">
-            <span>Jun 2011</span><div class="strip">
-            <i style="width:45.375%"></i>
-            <i style="width:11.712%"></i></div>
-            <span>£660,046</span></div><div class="row ">
-            <span>Jul 2011</span><div class="strip">
-            <i style="width:45.416%"></i>
-            <i style="width:6.388%"></i></div>
-            <span>£598,963</span></div><div class="row ">
-            <span>Aug 2011</span><div class="strip">
-            <i style="width:48.819%"></i>
-            <i style="width:6.885%"></i></div>
-            <span>£644,051</span></div><div class="row ">
-            <span>Sep 2011</span><div class="strip">
-            <i style="width:68.842%"></i>
-            <i style="width:13.383%"></i></div>
-            <span>£950,690</span></div><div class="row ">
-            <span>Oct 2011</span><div class="strip">
-            <i style="width:74.573%"></i>
-            <i style="width:15.000%"></i></div>
-            <span>£1,035,642</span></div><div class="row focus">
-            <span>Nov 2011</span><div class="strip">
-            <i style="width:88.313%"></i>
-            <i style="width:11.687%"></i></div>
-            <span>£1,156,206</span></div></section></div>
-<footer>First seen includes all sales in a buyer’s first recorded month. Returning buyers first appeared in an earlier month.
-December 2010 starts the file. Earlier purchases are unknown. Figures exclude refunds and unidentified customers.
-Values round independently to the nearest pound.<br>
-Aknur Kalilayeva · Adapted from D. Chen, <a href="https://doi.org/10.24432/C5BW33">UCI Online Retail</a>
-(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</footer></main>
+          <table><thead><tr><th>Customer group</th><th>Buyers</th>
+          <th class="prior">Dec sales</th><th>Jan sales</th>
+          <th>Change</th></tr></thead><tbody><tr><th scope="row">Returning</th><td>324</td>
+              <td class="prior">£0</td><td>£275,734</td>
+              <td>+£275,734</td></tr><tr><th scope="row">First seen</th><td>417</td>
+              <td class="prior">£570,423</td><td>£292,367</td>
+              <td>−£278,056</td></tr><tr><th scope="row">All buyers</th><td>741</td>
+              <td class="prior">£570,423</td><td>£568,101</td>
+              <td>−£2,321</td></tr></tbody></table></section><section id="m2" hidden>
+          <table><thead><tr><th>Customer group</th><th>Buyers</th>
+          <th class="prior">Jan sales</th><th>Feb sales</th>
+          <th>Change</th></tr></thead><tbody><tr><th scope="row">Returning</th><td>378</td>
+              <td class="prior">£275,734</td><td>£288,384</td>
+              <td>+£12,650</td></tr><tr><th scope="row">First seen</th><td>380</td>
+              <td class="prior">£292,367</td><td>£157,701</td>
+              <td>−£134,666</td></tr><tr><th scope="row">All buyers</th><td>758</td>
+              <td class="prior">£568,101</td><td>£446,085</td>
+              <td>−£122,016</td></tr></tbody></table></section><section id="m3" hidden>
+          <table><thead><tr><th>Customer group</th><th>Buyers</th>
+          <th class="prior">Feb sales</th><th>Mar sales</th>
+          <th>Change</th></tr></thead><tbody><tr><th scope="row">Returning</th><td>522</td>
+              <td class="prior">£288,384</td><td>£394,462</td>
+              <td>+£106,078</td></tr><tr><th scope="row">First seen</th><td>452</td>
+              <td class="prior">£157,701</td><td>£199,620</td>
+              <td>+£41,919</td></tr><tr><th scope="row">All buyers</th><td>974</td>
+              <td class="prior">£446,085</td><td>£594,082</td>
+              <td>+£147,997</td></tr></tbody></table></section><section id="m4" hidden>
+          <table><thead><tr><th>Customer group</th><th>Buyers</th>
+          <th class="prior">Mar sales</th><th>Apr sales</th>
+          <th>Change</th></tr></thead><tbody><tr><th scope="row">Returning</th><td>556</td>
+              <td class="prior">£394,462</td><td>£346,565</td>
+              <td>−£47,897</td></tr><tr><th scope="row">First seen</th><td>300</td>
+              <td class="prior">£199,620</td><td>£121,809</td>
+              <td>−£77,811</td></tr><tr><th scope="row">All buyers</th><td>856</td>
+              <td class="prior">£594,082</td><td>£468,374</td>
+              <td>−£125,707</td></tr></tbody></table></section><section id="m5" hidden>
+          <table><thead><tr><th>Customer group</th><th>Buyers</th>
+          <th class="prior">Apr sales</th><th>May sales</th>
+          <th>Change</th></tr></thead><tbody><tr><th scope="row">Returning</th><td>772</td>
+              <td class="prior">£346,565</td><td>£553,616</td>
+              <td>+£207,051</td></tr><tr><th scope="row">First seen</th><td>284</td>
+              <td class="prior">£121,809</td><td>£123,739</td>
+              <td>+£1,930</td></tr><tr><th scope="row">All buyers</th><td>1,056</td>
+              <td class="prior">£468,374</td><td>£677,355</td>
+              <td>+£208,981</td></tr></tbody></table></section><section id="m6" hidden>
+          <table><thead><tr><th>Customer group</th><th>Buyers</th>
+          <th class="prior">May sales</th><th>Jun sales</th>
+          <th>Change</th></tr></thead><tbody><tr><th scope="row">Returning</th><td>749</td>
+              <td class="prior">£553,616</td><td>£524,631</td>
+              <td>−£28,985</td></tr><tr><th scope="row">First seen</th><td>242</td>
+              <td class="prior">£123,739</td><td>£135,415</td>
+              <td>+£11,676</td></tr><tr><th scope="row">All buyers</th><td>991</td>
+              <td class="prior">£677,355</td><td>£660,046</td>
+              <td>−£17,309</td></tr></tbody></table></section><section id="m7" hidden>
+          <table><thead><tr><th>Customer group</th><th>Buyers</th>
+          <th class="prior">Jun sales</th><th>Jul sales</th>
+          <th>Change</th></tr></thead><tbody><tr><th scope="row">Returning</th><td>761</td>
+              <td class="prior">£524,631</td><td>£525,102</td>
+              <td>+£471</td></tr><tr><th scope="row">First seen</th><td>188</td>
+              <td class="prior">£135,415</td><td>£73,860</td>
+              <td>−£61,554</td></tr><tr><th scope="row">All buyers</th><td>949</td>
+              <td class="prior">£660,046</td><td>£598,963</td>
+              <td>−£61,083</td></tr></tbody></table></section><section id="m8" hidden>
+          <table><thead><tr><th>Customer group</th><th>Buyers</th>
+          <th class="prior">Jul sales</th><th>Aug sales</th>
+          <th>Change</th></tr></thead><tbody><tr><th scope="row">Returning</th><td>766</td>
+              <td class="prior">£525,102</td><td>£564,450</td>
+              <td>+£39,347</td></tr><tr><th scope="row">First seen</th><td>169</td>
+              <td class="prior">£73,860</td><td>£79,601</td>
+              <td>+£5,741</td></tr><tr><th scope="row">All buyers</th><td>935</td>
+              <td class="prior">£598,963</td><td>£644,051</td>
+              <td>+£45,088</td></tr></tbody></table></section><section id="m9" hidden>
+          <table><thead><tr><th>Customer group</th><th>Buyers</th>
+          <th class="prior">Aug sales</th><th>Sep sales</th>
+          <th>Change</th></tr></thead><tbody><tr><th scope="row">Returning</th><td>967</td>
+              <td class="prior">£564,450</td><td>£795,956</td>
+              <td>+£231,506</td></tr><tr><th scope="row">First seen</th><td>299</td>
+              <td class="prior">£79,601</td><td>£154,734</td>
+              <td>+£75,133</td></tr><tr><th scope="row">All buyers</th><td>1,266</td>
+              <td class="prior">£644,051</td><td>£950,690</td>
+              <td>+£306,639</td></tr></tbody></table></section><section id="m10" hidden>
+          <table><thead><tr><th>Customer group</th><th>Buyers</th>
+          <th class="prior">Sep sales</th><th>Oct sales</th>
+          <th>Change</th></tr></thead><tbody><tr><th scope="row">Returning</th><td>1,006</td>
+              <td class="prior">£795,956</td><td>£862,217</td>
+              <td>+£66,261</td></tr><tr><th scope="row">First seen</th><td>358</td>
+              <td class="prior">£154,734</td><td>£173,425</td>
+              <td>+£18,691</td></tr><tr><th scope="row">All buyers</th><td>1,364</td>
+              <td class="prior">£950,690</td><td>£1,035,642</td>
+              <td>+£84,952</td></tr></tbody></table></section><section id="m11" >
+          <table><thead><tr><th>Customer group</th><th>Buyers</th>
+          <th class="prior">Oct sales</th><th>Nov sales</th>
+          <th>Change</th></tr></thead><tbody><tr><th scope="row">Returning</th><td>1,341</td>
+              <td class="prior">£862,217</td><td>£1,021,074</td>
+              <td>+£158,857</td></tr><tr><th scope="row">First seen</th><td>323</td>
+              <td class="prior">£173,425</td><td>£135,131</td>
+              <td>−£38,294</td></tr><tr><th scope="row">All buyers</th><td>1,664</td>
+              <td class="prior">£1,035,642</td><td>£1,156,206</td>
+              <td>+£120,563</td></tr></tbody></table></section></div>
+<aside>Change is relative to the previous month. First seen includes all purchases in a buyer’s first recorded month.</aside>
+<footer>D. Chen, <a href="https://doi.org/10.24432/C5BW33">UCI Online Retail</a>
+(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Excludes refunds and unidentified buyers. Values rounded to the nearest pound.</footer>
+</main>
 <script>
 const selector = document.querySelector('select');
+const columns = document.querySelectorAll('button');
 function update() {
   for (const panel of document.querySelectorAll('section')) panel.hidden = panel.id !== 'm' + selector.value;
+  for (const column of columns) column.setAttribute('aria-pressed',column.dataset.id === selector.value);
 }
+for (const column of columns) column.onclick = () => { selector.value = column.dataset.id; update(); };
 selector.addEventListener('change', update);
 update();
 </script></html>

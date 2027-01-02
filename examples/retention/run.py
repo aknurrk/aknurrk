@@ -10,7 +10,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
-from common import load, finish, ROOT, plt, TEAL, BLUE
+from common import plot_area, save_plot, load, finish, ROOT, plt, TEAL, BLUE
 
 FOLDER = ROOT / "retention"
 
@@ -151,6 +151,40 @@ def run():
     cx.set(title="July to September holdout", ylabel="60-day repeat rate (%)",xlabel="Logistic score quintile, low to high")
     cx.set_xticks(bands.index)
     cx.legend(frameon=False)
+    save_plot("retention", fig, "diagnostics.svg")
+
+    fig, ax = plot_area("Time to a second purchase",
+                        f"Kaplan-Meier estimate for {len(eligible):,} buyers with a 95% confidence band")
+    ax.fill_between(curve.index, 100*curve.low, 100*curve.high, color="#b4d8e8",
+                    alpha=.8, step="post")
+    ax.step(curve.index, 100*curve.repeat, color="#245f89", lw=2.1, where="post")
+    for day in (30, 60, 90):
+        pct = 100 * curve.loc[day, "repeat"]
+        ax.vlines(day, 0, pct, ls=":", color="#8195a5", lw=1.1)
+        ax.plot(day, pct, "o", ms=8, color="#245f89", mec="white", mew=1.5)
+        ax.annotate(f"{pct:.1f}%", (day,pct), xytext=(11,-6),
+                    textcoords="offset points", va="top", color="#164a73", fontsize=12)
+    ax.set(xticks=np.arange(0,181,30), xlim=(0,180), ylim=(0,70),
+           yticks=range(0,71,10), yticklabels=[f"{v}%" for v in range(0,71,10)],
+           xlabel="Days since the first recorded purchase")
+    save_plot("retention", fig, "repeat.svg")
+
+    fig, ax = plot_area("Repeat purchases by month of first order",
+                        "Share of each group buying again, by months since the first order", 5.6)
+    fig.subplots_adjust(left=.215, right=.985, bottom=.04, top=.77)
+    ax.grid(False)
+    ax.imshow(matrix, cmap="Blues", vmin=0, vmax=56, aspect="auto")
+    ax.set_xticks(range(len(matrix.columns)), matrix.columns)
+    ax.xaxis.tick_top()
+    ax.set_yticks(range(len(labels)), [f"{s}   ({n})" for s,n in zip(labels,sizes)])
+    ax.tick_params(axis="both", labelsize=10.7)
+    for pos in np.arange(.5, len(matrix), 1):
+        ax.axvline(pos, c="white", lw=1.25)
+        ax.axhline(pos, c="white", lw=1.25)
+    for (r, col), value in np.ndenumerate(matrix.to_numpy()):
+        if np.isfinite(value):
+            ax.text(col, r, f"{value:.0f}%", ha="center", va="center", fontsize=10.4,
+                    color="white" if value >= 32 else "#112a43")
     finish("retention",fig,{"Data checks":audit,"Time to repeat":km.loc[[30,60,90,180]],
         "Future cohorts":perf, "Paired row bootstrap, logistic AUC 95% CI":ci,"Score quintiles":bands,
         "Days 31-60 target, logistic regression":lm, "Added month history, paired AUC gain 95% CI":lm_ci})

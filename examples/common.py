@@ -59,3 +59,25 @@ def finish(project, fig, tables):
     report = "\n\n".join(sections) + "\n"
     (folder / "results.txt").write_text(report, encoding="utf-8")
     print(report)
+
+
+def save_plot(project, fig, name):
+    """Save a supplementary chart beside the main figure."""
+    fig.savefig(ROOT / project / name, bbox_inches="tight",
+                metadata={"Date": None}, facecolor="white")
+    plt.close(fig)
+
+
+def plot_area(title, description, height=4.6):
+    """One labelled plot per README image, with space for tick labels."""
+    fig, ax = plt.subplots(figsize=(8, height))
+    fig.subplots_adjust(left=.115, right=.94, bottom=.8/height, top=1-1/height)
+    fig.text(.038, 1-.34/height, title, fontsize=17)
+    fig.text(.038, 1-.68/height, description, fontsize=11.5, color="#485461")
+    ax.set_axisbelow(True)
+    ax.spines[:].set_visible(False)
+    ax.tick_params(length=0, pad=7, colors="#384957", labelsize=11.5)
+    ax.grid(axis="y", color="#dce2e7", linewidth=.8)
+    ax.xaxis.labelpad = 10
+    ax.xaxis.label.set_size(12)
+    return fig, ax

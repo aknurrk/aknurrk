@@ -6,7 +6,7 @@ With capacity to review 450 of 4,500 accounts, the model flagged 312 of the 995 
 
 I used a review queue to measure the practical value of ranking accounts. The dataset has no record of outreach or intervention, so it cannot tell us whether a review would have prevented a default.
 
-![Default calibration, cumulative capture, grouped permutation importance and loss scenarios](figure.svg)
+![The highest-ranked 450 accounts include 312 defaults. At 900 accounts the total rises to 499. The dashed line shows expected results from random selection.](figure.svg)
 
 ## Why compare two models?
 
@@ -23,6 +23,8 @@ Logistic regression gave me a baseline I could explain. I used gradient boosting
 Expanding from 450 to 900 reviews adds 187 defaults. That second group has a 41.6% default rate. The value of expanding depends on the cost and effectiveness of each review.
 
 ## Model comparison
+
+[View calibration, permutation importance and loss scenarios](diagnostics.svg)
 
 I used six months of bills, repayments and delinquency history. The features include months overdue, recent delays, balance changes, utilization and months with no payment. I left ID, sex, marital status, education and age out of training.
 

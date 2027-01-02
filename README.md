@@ -8,18 +8,27 @@ I build insurance risk models and Tableau dashboards at COUNTRY Financial. I’m
 
 | Question | What I found | Explore |
 |---|---|---|
-| [Which credit accounts should a team review first?](https://github.com/aknurrk/aknurrk/tree/main/examples/credit) | The highest-risk 10% of accounts included 312 of 995 defaults. Expanding the queue by 450 accounts found 187 more. | [Python](https://github.com/aknurrk/aknurrk/blob/main/examples/credit/risk.py) · [Charts](https://github.com/aknurrk/aknurrk/blob/main/examples/credit/figure.svg) |
+| [Which credit accounts should a team review first?](https://github.com/aknurrk/aknurrk/tree/main/examples/credit) | The highest-risk 10% of accounts included 312 of 995 defaults. Expanding the queue by 450 accounts found 187 more. | [Python](https://github.com/aknurrk/aknurrk/blob/main/examples/credit/risk.py) · [Review curve](https://github.com/aknurrk/aknurrk/blob/main/examples/credit/figure.svg) |
 | [What drove November’s retail sales increase?](https://github.com/aknurrk/aknurrk/tree/main/examples/retention) | Returning customers spent £158,857 more, offsetting a £38,294 fall in sales to first-seen buyers. | [SQL](https://github.com/aknurrk/aknurrk/blob/main/examples/retention/sales.sql) · [Dashboard](https://github.com/aknurrk/aknurrk/tree/main/examples/retention#monthly-sales-dashboard) |
 | [Should a game move its first gate from level 30 to 40?](https://github.com/aknurrk/aknurrk/tree/main/examples/product) | Day-seven retention was 0.82 percentage points lower in the later-gate group. I’d verify assignment before changing the game. | [A/B test](https://github.com/aknurrk/aknurrk/blob/main/examples/product/experiment.py) · [Results](https://github.com/aknurrk/aknurrk/blob/main/examples/product/results.txt) |
 | [How precisely can we estimate market drawdowns?](https://github.com/aknurrk/Monte-Carlo-Simulation) | Importance sampling halved the standard error at a fixed budget of 100,000 paths. An overly aggressive shift made results less stable. | [Python](https://github.com/aknurrk/Monte-Carlo-Simulation/blob/main/sensitivity.py) · [Slides](https://github.com/aknurrk/Monte-Carlo-Simulation/blob/main/Estimating%20Rare%20Losses%20with%20Monte%20Carlo%20Simulation.pdf) |
 
 [Run the analytics projects locally](https://github.com/aknurrk/aknurrk/tree/main/examples#run-locally) · [Data sources](https://github.com/aknurrk/aknurrk/tree/main/examples#data-sources)
 
+## What drove the November sales increase?
+
+Returning buyers spent £158,857 more than in October. Sales to buyers first seen in November fell by £38,294. I built a [monthly sales dashboard](https://github.com/aknurrk/aknurrk/tree/main/examples/retention#monthly-sales-dashboard) to check how each group contributed to the change.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="examples/retention/dashboard-mobile.png">
+  <img src="examples/retention/dashboard.png" alt="November 2011 retail dashboard. Returning buyers spent £158,857 more and first-seen buyers spent £38,294 less than in October.">
+</picture>
+
 ## When should a retailer send a reminder?
 
 I used SQL window functions to group 541,909 transaction lines by each customer’s first recorded purchase. Customers who arrived late in the year had less time to return, so I used a Kaplan-Meier estimate to account for their shorter follow-up.
 
-[![Cohort heatmap, cumulative repeat purchases and model calibration](https://raw.githubusercontent.com/aknurrk/aknurrk/main/examples/retention/figure.svg)](https://github.com/aknurrk/aknurrk/tree/main/examples/retention)
+[![Estimated share of buyers who returned within 30, 60 and 90 days](https://raw.githubusercontent.com/aknurrk/aknurrk/main/examples/retention/repeat.svg)](https://github.com/aknurrk/aknurrk/tree/main/examples/retention)
 
 An estimated 31.5% returned within 60 days. Even with a month of history, the model ranked future buyers only slightly better than chance. I’d test a day-30 reminder against a no-message group before using those scores to offer discounts.
 

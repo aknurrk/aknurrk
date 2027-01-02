@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 from scipy.stats import binomtest, norm
-from common import load, finish, plt, TEAL, BLUE, ORANGE
+from common import plot_area, save_plot, load, finish, plt, TEAL, BLUE, ORANGE
 
 Z = norm.ppf(.975)
 
@@ -102,6 +102,21 @@ def run():
         cx.loglog(x,100*(1-values.searchsorted(x)/len(values)),label=label,color=color,ls=ls)
     cx.set(title="A few players account for the long tail",xlabel="Rounds played",ylabel="Players at or above this count (%)")
     cx.legend(frameon=False)
+    save_plot("product", fig, "diagnostics.svg")
+
+    fig, ax = plot_area("Change in player retention",
+                        "Level 40 minus level 30, with individual 95% confidence intervals", 3.8)
+    ax.grid(False)
+    ax.grid(axis="x", color="#dce2e7", linewidth=.8)
+    ax.axvline(0, color="#515d68", lw=1.2)
+    for i, r in enumerate(effects.itertuples()):
+        center, lo, hi = 100*r.delta, 100*r.low, 100*r.high
+        ax.errorbar(center, i, xerr=[[center-lo], [hi-center]], fmt="o",
+                    color="#28669a", lw=2, capsize=6, capthick=1.7, ms=9)
+        ax.annotate(f"{center:+.2f}", (center,i), xytext=(0,12),
+                    textcoords="offset points", ha="center", fontsize=12, color="#174a73")
+    ax.set(yticks=[0,1], yticklabels=effects.index, ylim=(1.5,-.73), xlim=(-1.55,.35),
+           xticks=np.arange(-1.5,.26,.25), xlabel="Difference in percentage points")
     finish("product",fig,{"Allocation check":check,"Retention in proportions":effects.T,
         "Rounds (exploratory)":rounds,"Day 7 sensitivity if 789 controls were missing":sensitivity})
 

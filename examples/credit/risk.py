@@ -10,7 +10,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
-from common import load, finish, plt, TEAL, BLUE, ORANGE
+from common import plot_area, save_plot, load, finish, plt, TEAL, BLUE, ORANGE
 
 SEED = 2027
 
@@ -140,6 +140,25 @@ def run():
     cx.set(title="What changes the ranking?", xlabel="AUC drop after shuffling each group")
     dx.bar(["Baseline", "1.5× odds", "2× odds"], stress.loss_NTD/1e6, color=[TEAL, BLUE, ORANGE])
     dx.set(title="Loss under hypothetical stress", ylabel="NT$ millions")
+    save_plot("credit", fig, "diagnostics.svg")
+
+    fig, ax = plot_area("Defaults found as the review queue grows",
+                        f"{len(yt):,} test accounts ranked by risk, including {yt.sum():,} defaults", 5)
+    reviewed = np.arange(1, len(p)+1)
+    found = np.cumsum(yt[order])
+    ax.plot(reviewed, found, color="#28669a", lw=2.25)
+    ax.plot([0, len(p)], [0, yt.sum()], "--", color="#777f87", lw=1.4)
+    ax.text(3180, 480, "Random selection", ha="center", color="#53606e", fontsize=11.5)
+    for r in capacity.iloc[1:].itertuples():
+        ax.plot(r.n, r.defaults, "o", ms=8, color="#28669a", mec="white", mew=1.5)
+        ax.vlines(r.n, 0, r.defaults, color="#7095b5", ls=":", lw=1.2)
+        ax.annotate(f"{int(r.defaults)}", (r.n, r.defaults),
+                    xytext=(-5, 8), textcoords="offset points", va="bottom", ha="right",
+                    color="#174a73", fontsize=11.5)
+    ticks = [0, 450, 900, 1800, 2700, 3600, 4500]
+    ax.set(xticks=ticks, xticklabels=[f"{n:,}" for n in ticks],
+           yticks=np.arange(0, 1001, 200), xlim=(0, len(p)), ylim=(0, 1000),
+           xlabel="Accounts reviewed, highest risk first")
     finish("credit", fig, {"Validation log loss by leaves and iterations":pd.Series(grid),
         "Holdout":metrics, "Paired 95% bootstrap CI, AUC difference vs logistic":interval,
         "Review capacity":capacity, "Permutation importance":imp, "Scenario assumptions":stress,
